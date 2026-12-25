@@ -1,0 +1,18 @@
+@font-face{font-family:'Kanit';font-weight:900;src:url(kanit-thai-900-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:900;src:url(kanit-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2192}
+@font-face{font-family:'Kanit';font-weight:500;src:url(kanit-thai-500-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-weight:500;src:url(kanit-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2192}
+@font-face{font-family:'Trirong';font-weight:600;src:url(trirong-thai-600-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Trirong';font-weight:600;src:url(trirong-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2192}
+@font-face{font-family:'Trirong';font-weight:300;src:url(trirong-thai-300-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Trirong';font-weight:300;src:url(trirong-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2192}
+@font-face{font-family:'Chonburi';font-weight:400;src:url(chonburi-thai-400-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Chonburi';font-weight:400;src:url(chonburi-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2192}
+@font-face{font-family:'Charmonman';font-weight:700;src:url(charmonman-thai-700-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Charmonman';font-weight:700;src:url(charmonman-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2192}
+@font-face{font-family:'Bai Jamjuree';font-weight:600;src:url(bai-jamjuree-thai-600-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Bai Jamjuree';font-weight:600;src:url(bai-jamjuree-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2192}
+@font-face{font-family:'Mali';font-weight:700;src:url(mali-thai-700-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Mali';font-weight:700;src:url(mali-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2192}
+@font-face{font-family:'Pridi';font-weight:600;src:url(pridi-thai-600-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Pridi';font-weight:600;src:url(pridi-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2026,U+2192}

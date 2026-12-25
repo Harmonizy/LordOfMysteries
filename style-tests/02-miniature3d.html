@@ -1,0 +1,51 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>02 miniature town</title><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="lib/page.css">
+<script type="importmap">{"imports":{"three":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/build/three.module.min.js","three/addons/":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/examples/jsm/"}}</script>
+<style>#h{left:6vw;top:9vh;color:#5a3324;font:600 7.4vh/1.3 Pridi}#h b{color:#d1432e;font-size:8.4vh}</style></head><body><div id="h" class="cap"><span id="a">ยิ่งแข็งแกร่ง</span><br><b id="b">ยิ่งใกล้เป็นปีศาจ</b></div>
+<script type="module">
+import { THREE, createStage, installTimeline, ease, seg, lerp, rng, spring, clamp01, noise } from '/.claude/skills/cinematic-3d-video/templates/starter/lib/stage.js';
+const S = createStage({ background: 0xf3dcc0, envIntensity: .55, fov: 20, exposure: .92, bloom: null }), { scene, camera } = S;
+scene.add(new THREE.HemisphereLight(0xfff1dd, 0xe0a98a, 1.2));
+const sun = new THREE.DirectionalLight(0xffe2b8, 3); sun.position.set(-7, 11, 7); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 5; Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, far: 40 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
+const clay = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: .82 });
+const M = { wall: ['#e98a6b', '#f2b872', '#7fb7a6', '#f4e0c2', '#88a9cf', '#d97f8c'].map(clay), roof: ['#5b4a66', '#a3483c', '#3f6470'].map(clay), win: clay('#fff3c4'), dark: clay('#4a3a44'), base: clay('#c98f63'), road: clay('#d9c2a7'), grass: clay('#93b77c'), white: clay('#fffaf0'), red: clay('#d1432e'), water: new THREE.MeshPhysicalMaterial({ color: '#5fb3bd', roughness: .15, clearcoat: 1 }) };
+const world = new THREE.Group(); scene.add(world); const items = [];
+const add = (geo, m, x, y, z, p = world) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+const rbox = (w, h, d, b = .05) => { const s = new THREE.Shape(), a = w / 2 - b, c = d / 2 - b; s.moveTo(-a, -c); s.lineTo(a, -c); s.lineTo(a, c); s.lineTo(-a, c); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: h - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 4 }); g.rotateX(-Math.PI / 2); g.translate(0, b, 0); return g; };
+add(rbox(9.4, .7, 9.4, .16), M.base, 0, -.75, 0); add(rbox(9.1, .12, 9.1, .05), M.road, 0, -.06, 0);
+add(new THREE.CylinderGeometry(4.1, 4.1, .05, 64), M.grass, 0, .06, 0).scale.set(.25, 1, .25);
+const r = rng(8);
+function house(x, z, w, h, d, ci, ry = 0) { const g = new THREE.Group(); add(rbox(w, h, d, .04), M.wall[ci], 0, 0, 0, g);
+  const s = new THREE.Shape(); s.moveTo(-w / 2 - .1, 0); s.lineTo(0, w * .62); s.lineTo(w / 2 + .1, 0); s.closePath(); const rg = new THREE.ExtrudeGeometry(s, { depth: d + .1, bevelEnabled: true, bevelSize: .03, bevelThickness: .03 }); rg.translate(0, 0, -(d + .1) / 2); add(rg, M.roof[ci % 3], 0, h, 0, g);
+  add(rbox(.17, .5, .17, .02), M.dark, w * .27, h + w * .25, d * .2, g);
+  for (let f = 0; f < Math.floor(h / .55); f++) for (const k of [-1, 1]) { add(rbox(.2, .28, .05, .015), M.win, k * w * .24, .3 + f * .55, d / 2 + .01, g); add(rbox(.05, .28, .2, .015), M.win, w / 2 + .01, .3 + f * .55, k * d * .24, g); add(rbox(.26, .04, .08, .01), M.white, k * w * .24, .26 + f * .55, d / 2 + .03, g); }
+  add(rbox(.24, .4, .06, .02), M.red, 0, .02, d / 2 + .02, g);
+  g.position.set(x, .06, z); g.rotation.y = ry; world.add(g); items.push(g); }
+const spots = [[-3.4, -3.4], [-1.9, -3.6], [-.4, -3.5], [1.2, -3.5], [2.8, -3.4], [-3.6, -1.7], [-3.5, 0], [-3.6, 1.6], [3.6, -1.6], [-2.1, -1.9], [2.1, -1.8]];
+spots.forEach(([x, z], i) => house(x, z, 1.05 + r() * .25, 1.1 + r() * 1.1, 1.05, i % 6, x < -3 && z > -3 ? Math.PI / 2 : 0));
+// clock tower
+const tw = new THREE.Group(); add(rbox(1, 3.4, 1, .05), M.wall[3], 0, 0, 0, tw); add(rbox(1.2, .16, 1.2, .04), M.roof[1], 0, 3.35, 0, tw); add(new THREE.ConeGeometry(.82, 1.3, 4), M.roof[2], 0, 4.12, 0, tw).rotation.y = Math.PI / 4;
+const dial = add(new THREE.CylinderGeometry(.36, .36, .06, 40), M.white, 0, 2.8, .52, tw); dial.rotation.x = Math.PI / 2; const hand = new THREE.Group(); hand.position.set(0, 2.8, .57); tw.add(hand); add(rbox(.04, .3, .03, .008), M.dark, 0, 0, 0, hand); tw.position.set(.1, .06, -1.6); world.add(tw); items.push(tw);
+// trees and lamps
+for (const [x, z] of [[-2.2, .3], [-1.9, 2.9], [1.2, .2], [3.9, .2], [-3.8, 3.6]]) { const g = new THREE.Group(); add(new THREE.CylinderGeometry(.06, .09, .5, 10), M.base, 0, .25, 0, g); add(new THREE.IcosahedronGeometry(.42, 3), M.grass, 0, .8, 0, g); add(new THREE.IcosahedronGeometry(.28, 3), M.grass, .18, 1.12, .05, g); g.position.set(x, .06, z); world.add(g); items.push(g); }
+for (const [x, z] of [[-1, 1.2], [1.6, 1.2], [-1, 3.6], [1.6, 3.6]]) { const g = new THREE.Group(); add(new THREE.CylinderGeometry(.03, .045, 1, 10), M.dark, 0, .5, 0, g); add(new THREE.SphereGeometry(.13, 20, 14), M.win, 0, 1.08, 0, g); add(new THREE.ConeGeometry(.15, .12, 12), M.dark, 0, 1.24, 0, g); g.position.set(x, .06, z); world.add(g); items.push(g); }
+// steam train on a round track
+const track = add(new THREE.TorusGeometry(2.75, .035, 8, 120), M.dark, 0, .1, 0); track.rotation.x = Math.PI / 2; track.position.set(1.1, .09, 2.0); track.scale.set(.85, .72, 1);
+const cars = [0, 1, 2, 3].map((i) => { const g = new THREE.Group(); const m = i ? M.wall[(i * 2) % 6] : M.dark; add(rbox(.34, .32, .62, .04), m, 0, .1, 0, g); if (!i) { const b = add(new THREE.CylinderGeometry(.15, .15, .5, 20), M.red, 0, .3, .32, g); b.rotation.x = Math.PI / 2; add(new THREE.CylinderGeometry(.09, .05, .26, 14), M.dark, 0, .55, .42, g); add(rbox(.38, .06, .34, .02), M.roof[1], 0, .5, -.1, g); } for (const s of [-1, 1]) for (const k of [-1, 1]) { const w = add(new THREE.CylinderGeometry(.08, .08, .05, 14), M.dark, s * .18, .08, k * .18, g); w.rotation.z = Math.PI / 2; } world.add(g); return g; });
+const puffs = Array.from({ length: 9 }, () => add(new THREE.IcosahedronGeometry(.17, 3), M.white, 0, 0, 0));
+// citizen, and the shadow he casts: a tentacled giant laid over the square
+const man = new THREE.Group(); add(new THREE.CylinderGeometry(.13, .24, .62, 20), M.dark, 0, .31, 0, man); add(new THREE.SphereGeometry(.15, 24, 16), M.white, 0, .75, 0, man); add(new THREE.CylinderGeometry(.22, .22, .035, 24), M.dark, 0, .86, 0, man); add(new THREE.CylinderGeometry(.15, .135, .28, 24), M.dark, 0, 1.0, 0, man); add(new THREE.CylinderGeometry(.14, .14, .05, 24), M.red, 0, .9, 0, man); man.position.set(.25, .06, 2.3); man.scale.setScalar(1.35); world.add(man);
+const claws = Array.from({ length: 7 }, (_, i) => { const pts = Array.from({ length: 9 }, () => new THREE.Vector3()); const o = new THREE.Mesh(new THREE.BufferGeometry(), clay('#6b2f6e')); o.castShadow = true; world.add(o); return o; });
+const orbit = (a) => [1.1 + Math.cos(a) * 2.75 * .85, 2.0 + Math.sin(a) * 2.75 * .72];
+const A = document.getElementById('a').style, B = document.getElementById('b').style;
+installTimeline({ duration: 5, render: S.render, update(t) {
+  items.forEach((o, i) => { const k = spring(t, .02 + i * .025 - .35, { freq: 1.7, damping: .5 }); o.scale.set(1, Math.max(.001, k), 1); });
+  hand.rotation.z = -t * 2.4;
+  cars.forEach((c, i) => { const a = -t * .95 + 1.9 + i * .3, [x, z] = orbit(a), [x2, z2] = orbit(a - .02); c.position.set(x, .08, z); c.lookAt(world.localToWorld(new THREE.Vector3(x2, .08, z2))); });
+  puffs.forEach((p, i) => { const age = ((t * 1.8 + i) % 9) / 9, born = t - age * 5 / 1; const [x, z] = orbit(-(t - age * 1.6) * .95 + 1.84); p.position.set(x + age * .3, .75 + age * 1.7, z); p.scale.setScalar(age < .9 ? .4 + age * 1.7 : (1 - age) * 19); });
+  const g = seg(t, 1.5, 1.5, ease.outBack);
+  man.position.y = .06 + Math.abs(Math.sin(t * 5)) * .05 * (1 - seg(t, 1.3, .3)); man.rotation.y = .5 + Math.sin(t * 1.4) * .15;
+  claws.forEach((o, i) => { o.visible = g > .02; if (!o.visible) return; const a = i / 7 * 6.283 + .3, pts = []; for (let k = 0; k <= 8; k++) { const q = k / 8, R = .15 + q * 1.35 * g; pts.push(new THREE.Vector3(.25 + Math.cos(a + q * .9 * Math.sin(i)) * R, .1 + Math.sin(q * 2.6) * 1.0 * g + Math.sin(t * 3 + i + q * 4) * .1 * q, 2.3 + Math.sin(a + q * .9) * R)); } const crv = new THREE.CatmullRomCurve3(pts), tg = new THREE.TubeGeometry(crv, 28, .14, 10), P = tg.attributes.position; for (let k = 0; k <= 28; k++) { const c = crv.getPointAt(k / 28), s = Math.pow(1 - k / 28, .7) + .04; for (let j = 0; j <= 10; j++) { const n = k * 11 + j; P.setXYZ(n, c.x + (P.getX(n) - c.x) * s, c.y + (P.getY(n) - c.y) * s, c.z + (P.getZ(n) - c.z) * s); } } tg.computeVertexNormals(); o.geometry.dispose(); o.geometry = tg; });
+  world.rotation.y = lerp(-.62, -.3, t / 5); const z = lerp(1, .76, seg(t, .7, 2.6, ease.inOutSine)); camera.position.set(12 * z + 2.2, 12.5 * z, 21 * z); camera.lookAt(-2.5 * z - .1, lerp(.75, 1.5, (1 - z) / .24), .4 + (1 - z) * 2);
+  A.opacity = seg(t, .25, .35); const b = spring(t, 1.55, { freq: 2, damping: .5 }); B.display = 'inline-block'; B.transformOrigin = '0 60%'; B.transform = `scale(${Math.max(.001, b)})`;
+} });
+</script></body></html>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>04 nang talung shadow puppet</title><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="lib/page.css"></head><body>
+<script type="module">
+import * as K from './lib/kit.js';
+const { W, H, TAU, mk, text, seg, ease, lerp, rng, noise, spring, clamp01, fool, FOOL, monster, tentacle, grain, blotch, run2d, quad, finish, fonts } = K;
+// Leather puppet on a lamp-lit cloth screen. The lamp drops lower and the shadow behind him becomes something else.
+const cloth = (() => { const c = mk(480, 270), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 480, 270); for (let x = 0; x < 480; x += 2) { g.fillStyle = `rgba(90,40,0,${.05 + .06 * Math.abs(noise(x * .4, 3))})`; g.fillRect(x, 0, 1, 270); } for (let y = 0; y < 270; y += 2) { g.fillStyle = `rgba(90,40,0,${.05 + .06 * Math.abs(noise(y * .4, 8))})`; g.fillRect(0, y, 480, 1); } return c; })();
+const P = (d) => new Path2D(d);
+const Q = { // profile puppet, facing right, feet at y=0
+  coat: P('M-70 -470 C-120 -440 -128 -360 -118 -290 C-150 -200 -175 -120 -190 -60 C-120 -40 -40 -60 10 -40 C40 -60 66 -80 84 -70 C70 -170 62 -230 70 -300 C84 -370 70 -440 30 -474 Z'),
+  legs: P('M-78 -70 L-96 -14 L-130 0 L-44 0 L-48 -14 L-30 -70 Z M10 -70 L34 -14 L22 0 L112 0 L74 -18 L56 -76 Z'),
+  head: P('M-50 -486 C-66 -540 -54 -590 -20 -604 L40 -602 C48 -578 50 -566 54 -552 L96 -530 C84 -520 66 -518 56 -516 C60 -504 78 -500 72 -484 C52 -468 20 -466 6 -470 L6 -452 L-48 -452 Z'),
+  hat: P('M-96 -612 C-60 -590 60 -588 104 -616 C92 -632 60 -634 46 -634 L58 -770 C10 -790 -40 -790 -78 -768 L-58 -634 C-76 -634 -90 -626 -96 -612 Z'),
+  up: P('M-30 -14 C10 -34 80 -26 128 -12 C146 0 140 20 122 24 C80 30 10 34 -28 20 C-44 8 -44 -4 -30 -14 Z'),
+  lo: P('M-16 -14 C30 -20 90 -14 128 -8 C150 -18 180 -20 196 -8 C188 0 176 2 190 8 C176 18 150 18 130 14 C90 20 30 22 -14 16 Z'),
+};
+function pierce(g) { // cut-outs: this is what makes it read as carved hide
+  g.globalCompositeOperation = 'destination-out'; const dot = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+  for (let r = 0; r < 7; r++) for (let i = 0; i < 9; i++) { const y = -100 - r * 46, x = -140 + i * 26 + (r % 2) * 13 + r * 3; if (g.isPointInPath(Q.coat, x * 2 + 600, y * 2 + 1640)) { g.save(); g.translate(x, y); g.beginPath(); for (let k = 0; k < 4; k++) { g.rotate(TAU / 4); g.moveTo(0, 0); g.ellipse(0, -7, 3, 6.5, 0, 0, TAU); } g.fill(); g.restore(); } }
+  for (let i = 0; i < 26; i++) dot(-176 + i * 10, -66 + Math.sin(i * .5) * 5, 2.6);
+  for (let i = 0; i < 12; i++) { dot(-48 + i * 9, -648, 3); } for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-50 + i * 17, -680); g.lineTo(-44 + i * 17, -750); g.lineTo(-36 + i * 17, -680); g.closePath(); g.fill(); }
+  g.beginPath(); g.ellipse(18, -556, 17, 6, -.1, 0, TAU); g.fill(); g.lineWidth = 3; g.beginPath(); g.arc(-22, -540, 13, 0, TAU); g.stroke(); g.beginPath(); g.arc(-22, -540, 5, 0, TAU); g.fill();
+  g.lineWidth = 3.4; g.beginPath(); g.moveTo(34, -466); g.bezierCurveTo(10, -380, 20, -240, 4, -60); g.stroke(); g.beginPath(); g.moveTo(-60, -462); g.bezierCurveTo(-30, -420, 0, -410, 24, -430); g.stroke();
+  g.globalCompositeOperation = 'source-over'; }
+const body = mk(1200, 1700); { const g = body.getContext('2d'); g.setTransform(2, 0, 0, 2, 600, 1640); const put = (k, c) => { g.fillStyle = c; g.fill(Q[k]); g.strokeStyle = '#120603'; g.lineWidth = 5; g.stroke(Q[k]); }; put('legs', '#2a0f08'); put('coat', '#4a1508'); put('head', '#7a3a14'); put('hat', '#260c06'); pierce(g); }
+const arm = (p) => { const c = mk(520, 160), g = c.getContext('2d'); g.setTransform(2, 0, 0, 2, 100, 80); g.fillStyle = '#5c1c0a'; g.fill(p); g.strokeStyle = '#120603'; g.lineWidth = 4; g.stroke(p); g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(4 + i * 15, 3, 3, 0, TAU); g.fill(); } return c; };
+const up = arm(Q.up), lo = arm(Q.lo);
+const sh = mk(960, 540), sg = sh.getContext('2d');
+run2d((g, t) => {
+  const f = 1 + noise(t * 7, 2) * .05 + noise(t * 17, 9) * .025, low = seg(t, 1.2, 2.2, ease.inOutCubic), lx = lerp(1130, 900, low), ly = lerp(380, 860, low);
+  let G = g.createRadialGradient(lx, ly, 30, W / 2, H / 2, 1180); G.addColorStop(0, '#fff6cf'); G.addColorStop(.22, '#ffd473'); G.addColorStop(.55, '#ee8a26'); G.addColorStop(1, '#6b1d05'); g.fillStyle = G; g.fillRect(0, 0, W, H);
+  // cast shadow, soft and growing
+  sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, 960, 540); const s = lerp(.36, .70, low); sg.translate(lerp(600, 330, low), lerp(520, 575, low)); sg.scale(s, s); sg.rotate(Math.sin(t * 1.1) * .02);
+  const horn = low; sg.fillStyle = '#2a0802'; monster(sg, t, horn, '#2a0802'); for (const q of [-1, 1]) tentacle(sg, q * 60, -560, -Math.PI / 2 + q * .5, 260 * horn, 60, t + q, q * -.9, .1);
+  if (horn > .5) { sg.globalCompositeOperation = 'destination-out'; sg.globalAlpha = (horn - .5) * 2; for (const q of [-1, 1]) { sg.beginPath(); sg.ellipse(q * 26, -352, 17, 7, q * .35, 0, TAU); sg.fill(); } sg.beginPath(); sg.moveTo(-34, -312); for (let i = 0; i <= 8; i++) sg.lineTo(-34 + i * 8.5, i % 2 ? -292 : -312); sg.closePath(); sg.fill(); sg.globalCompositeOperation = 'source-over'; sg.globalAlpha = 1; }
+  g.globalAlpha = lerp(.42, .72, low) * f; g.filter = `blur(${lerp(14, 7, low)}px)`; g.drawImage(sh, 0, 0, W, H); g.filter = 'none'; g.globalAlpha = 1;
+  // puppet: sticks, body, jointed arm
+  const step = Math.floor(t * 3), hop = Math.abs(Math.sin(t * 3 * Math.PI / 2)) * 14 * (1 - seg(t, 1.3, .6)), x = lerp(1180, 1330, seg(t, 0, 1.6, ease.outCubic)) + Math.sin(t * 2.1) * 8, tilt = Math.sin(t * 2.4) * .035;
+  g.save(); g.translate(x, 1010 - hop); g.rotate(tilt); g.scale(-1.02, 1.02);
+  g.strokeStyle = '#1b0803'; g.lineWidth = 9; g.beginPath(); g.moveTo(-10, -100); g.lineTo(-20, 200); g.stroke();
+  g.shadowColor = 'rgba(40,8,0,.55)'; g.shadowBlur = 16; g.drawImage(body, -300, -820, 600, 850);
+  const a1 = lerp(.9, -.5, seg(t, .9, .8, ease.outBack)) + Math.sin(t * 3) * .06, a2 = lerp(.5, -.9, seg(t, 1.0, .9, ease.outBack)) + Math.sin(t * 3 - .6) * .1;
+  g.save(); g.translate(10, -420); g.rotate(a1); g.drawImage(up, -50, -40, 260, 80); g.translate(122, 4); g.rotate(a2); g.drawImage(lo, -50, -40, 260, 80); g.shadowColor = 'transparent'; g.lineWidth = 6; g.beginPath(); g.moveTo(140, 0); g.rotate(-a1 - a2); g.lineTo(150, 700); g.stroke(); g.restore(); g.restore();
+  g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true; g.drawImage(cloth, 0, 0, W, H); G = g.createRadialGradient(W / 2, H / 2, 420, W / 2, H / 2, 1130); G.addColorStop(0, 'rgba(255,255,255,0)'); G.addColorStop(1, 'rgba(60,12,0,.9)'); g.fillStyle = G; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+  const c1 = seg(t, .25, .45, ease.outCubic), c2 = seg(t, 1.7, .5, ease.outCubic);
+  g.save(); g.beginPath(); g.rect(0, 0, 90 + 900 * c1, 300); g.clip(); if (c1 > 0) text(g, 'ยิ่งแข็งแกร่ง', 100, 220, 112, 'Charmonman', '#fff0c0', { weight: 700, stroke: '#3a0c02', sw: 16 }); g.restore();
+  g.save(); g.beginPath(); g.rect(0, 740, 90 + 1100 * c2, 400); g.clip(); if (c2 > 0) text(g, 'ยิ่งใกล้เป็นปีศาจ', 100, 990, 150, 'Charmonman', '#fff0c0', { weight: 700, stroke: '#3a0c02', sw: 18 }); g.restore();
+});
+</script></body></html>

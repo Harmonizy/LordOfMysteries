@@ -1,0 +1,53 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>01 3D cinematic fog</title><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="lib/page.css">
+<script type="importmap">{"imports":{"three":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/build/three.module.min.js","three/addons/":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/examples/jsm/"}}</script>
+<style>#h{left:6vw;bottom:5vh;color:#e9ecf2;font:300 9vh/1.35 Trirong;text-shadow:0 0 3vh #000,0 0 1vh #000}#h b{font-weight:600;color:#ff8583}</style></head><body><div id="h" class="cap"><span id="a">ยิ่งแข็งแกร่ง</span><br><b id="b">ยิ่งใกล้เป็นปีศาจ</b></div>
+<script type="module">
+import { THREE, createStage, installTimeline, ease, seg, lerp, rng, noise } from '/.claude/skills/cinematic-3d-video/templates/starter/lib/stage.js';
+const S = createStage({ background: 0x15181e, envIntensity: 0.22, fov: 30, exposure: .85, bloom: { strength: 0.5, radius: 0.8, threshold: 1.0 } }), { scene, camera } = S;
+scene.fog = new THREE.FogExp2(0x20252d, 0.034);
+const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const x = new THREE.CanvasTexture(c); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; return x; };
+const r = rng(3);
+const wear = cv(1024, 1024, (g, w, h) => { g.fillStyle = '#8a8a8a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const v = r() < .5 ? 40 : 215, q = 4 + r() * 60, x = r() * w, y = r() * h, G = g.createRadialGradient(x, y, 0, x, y, q); G.addColorStop(0, `rgba(${v},${v},${v},.22)`); G.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = G; g.fillRect(x - q, y - q, 2 * q, 2 * q); } for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(${r() < .5 ? 20 : 230},${r() * 60 + 90},120,.35)`; g.lineWidth = r() * 1.6; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - .5) * 160, y + (r() - .5) * 30); g.stroke(); } });
+const bronze = new THREE.MeshStandardMaterial({ color: 0x8d7650, metalness: 0.85, roughness: 0.55, roughnessMap: wear, bumpMap: wear, bumpScale: 2 });
+const wood = new THREE.MeshStandardMaterial({ color: 0x4a4038, metalness: 0.25, roughness: 0.6, bumpMap: wear, bumpScale: 3 });
+const stone = new THREE.MeshStandardMaterial({ color: 0x777d86, roughness: 0.95, bumpMap: wear, bumpScale: 6 });
+const box = (w, h, d, m, x, y, z, p = scene) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+box(2.7, 0.16, 19, bronze, 0, 1.3, -2.5); box(2.45, 0.12, 18.6, wood, 0, 1.16, -2.5); box(0.12, 0.2, 19.04, bronze, 1.36, 1.3, -2.5); box(0.12, 0.2, 19.04, bronze, -1.36, 1.3, -2.5);
+for (let i = 0; i < 5; i++) box(1.5, 1.1, 0.5, wood, 0, 0.55, 5 - i * 3.8);
+const shape = new THREE.Shape(); shape.moveTo(-.5, 0); shape.lineTo(-.5, 2.2); shape.quadraticCurveTo(-.45, 2.75, 0, 3.05); shape.quadraticCurveTo(.45, 2.75, .5, 2.2); shape.lineTo(.5, 0); shape.closePath();
+const hole = new THREE.Path(); hole.moveTo(-.3, 1.7); hole.lineTo(-.3, 2.15); hole.quadraticCurveTo(-.25, 2.5, 0, 2.68); hole.quadraticCurveTo(.25, 2.5, .3, 2.15); hole.lineTo(.3, 1.7); hole.closePath(); shape.holes.push(hole);
+const back = new THREE.ExtrudeGeometry(shape, { depth: .1, bevelEnabled: true, bevelSize: .035, bevelThickness: .035, bevelSegments: 2, curveSegments: 14 });
+const chair = (x, z, ry, k = 1) => { const c = new THREE.Group(); const b = new THREE.Mesh(back, wood); b.castShadow = b.receiveShadow = true; b.position.z = -.5; c.add(b); box(1, .12, 1, wood, 0, .85, 0, c); for (const s of [-.45, .45]) { box(.08, .9, .08, wood, s, .42, .42, c); box(.08, .08, .9, bronze, s, 1.3, 0, c); } const o = new THREE.Mesh(new THREE.OctahedronGeometry(.13), bronze); o.position.set(0, 2.2, -.44); c.add(o); c.position.set(x, 0, z); c.rotation.y = ry; c.scale.setScalar(k); scene.add(c); };
+for (let i = 0; i < 10; i++) for (const s of [-1, 1]) chair(s * 2.15, 5.6 - i * 1.75, -s * Math.PI / 2);
+
+// pillars
+const flute = new THREE.CylinderGeometry(.95, 1.08, 26, 40, 1); { const p = flute.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), k = 1 - .05 * Math.abs(Math.sin(a * 10)); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } flute.computeVertexNormals(); }
+for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const m = new THREE.Mesh(flute, stone); m.position.set(s * 6.2, 12, 4 - i * 5); m.castShadow = true; scene.add(m); box(2.7, .8, 2.7, stone, s * 6.2, .1, 4 - i * 5); }
+// the gentleman, a silhouette against the star
+const dark = new THREE.MeshStandardMaterial({ color: 0x1b1c21, roughness: .75 }), man = new THREE.Group();
+const lathe = (pts, sx = 1, sz = 1) => { const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(...p)), 48), dark); m.scale.set(sx, 1, sz); man.add(m); return m; };
+lathe([[.62, 0], [.66, .5], [.6, .95], [.42, 1.2], [.16, 1.3], [.14, 1.4]], 1.12, .7);
+lathe([[0, 1.36], [.13, 1.4], [.2, 1.55], [.21, 1.72], [.17, 1.86], [0, 1.95]]);
+lathe([[.0, 1.86], [.42, 1.84], [.44, 1.87], [.42, 1.9], [.25, 1.9], [.235, 2.15], [.27, 2.42], [0, 2.44]]);
+man.scale.setScalar(1.55); man.position.set(0, .9, -12.9); scene.add(man);
+const star = new THREE.Mesh(new THREE.CircleGeometry(2.7, 96), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xb3152a).multiplyScalar(1.6), fog: false })); star.position.set(0, 4.6, -24); scene.add(star);
+// fog sheets
+const puff = (seed) => cv(512, 256, (g, w, h) => { const q = rng(seed); for (let i = 0; i < 70; i++) { const x = w * (.15 + q() * .7), y = h * (.35 + q() * .3), R = 25 + q() * 70, G = g.createRadialGradient(x, y, 0, x, y, R); G.addColorStop(0, 'rgba(255,255,255,.10)'); G.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = G; g.fillRect(0, 0, w, h); } });
+const tx = [1, 2, 3].map(puff), sheets = [];
+for (let i = 0; i < 46; i++) { const z = 5 - (i / 46) * 24, side = i % 3 - 1, m = new THREE.Mesh(new THREE.PlaneGeometry(11 + r() * 8, 3 + r() * 2.4), new THREE.MeshBasicMaterial({ map: tx[i % 3], transparent: true, depthWrite: false, color: z < -10 ? 0x4a3038 : 0x7d8794, opacity: z < -10 ? .3 : .5, fog: false })); m.position.set(side * (z < -8 ? 8 : 5) + (r() - .5) * 3, .1 + r() * .6 + (i % 7 === 0 && side ? 3 : 0), z); m.userData = { x: m.position.x, v: (r() - .5) * .9 }; m.renderOrder = i; scene.add(m); sheets.push(m); }
+const gnd = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshBasicMaterial({ color: 0x1d2128 })); gnd.rotation.x = -Math.PI / 2; scene.add(gnd);
+// tarot card resting on the table, foreground
+const face = cv(256, 440, (g, w, h) => { g.fillStyle = '#d9c9a3'; g.fillRect(0, 0, w, h); g.strokeStyle = '#5b1720'; g.lineWidth = 8; g.strokeRect(14, 14, w - 28, h - 28); g.beginPath(); g.arc(w / 2, 170, 62, 0, 7); g.fillStyle = '#8d1424'; g.fill(); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; g.beginPath(); g.moveTo(w / 2 + Math.cos(a) * 72, 170 + Math.sin(a) * 72); g.lineTo(w / 2 + Math.cos(a) * 98, 170 + Math.sin(a) * 98); g.lineWidth = 4; g.stroke(); } g.fillStyle = '#231b19'; g.fillRect(w / 2 - 34, 300, 68, 70); g.fillRect(w / 2 - 60, 362, 120, 12); });
+const card = new THREE.Mesh(new THREE.BoxGeometry(.52, .012, .9), [dark, dark, new THREE.MeshStandardMaterial({ map: face, roughness: .7 }), dark, dark, dark]); card.position.set(.8, 1.395, 3.6); card.rotation.y = Math.PI-.28; card.castShadow = true; scene.add(card);
+const top = new THREE.SpotLight(0xd6deea, 700, 40, .5, .9); top.position.set(-3, 15, 2); top.target.position.set(0, 1, -3); top.castShadow = true; top.shadow.mapSize.set(2048, 2048); top.shadow.bias = -.0005; scene.add(top, top.target);
+const near = new THREE.SpotLight(0xe8eefc, 60, 12, .5, 1); near.position.set(2, 6, 6); near.target.position.set(0, 1.3, 4); scene.add(near, near.target);
+const red = new THREE.PointLight(0xff2438, 60, 0, 1.6); red.position.set(0, 9, -19); scene.add(red);
+const A = document.getElementById('a').style, B = document.getElementById('b').style;
+installTimeline({ duration: 5, render: S.render, update(t) {
+  const p = ease.inOutSine(t / 5) * .85 + t / 5 * .15;
+  camera.position.set(lerp(1.25, .35, p) + noise(t * .6, 2) * .02, lerp(1.72, 2.5, p), lerp(9.0, 5.4, p)); camera.lookAt(0, lerp(1.65, 2.55, p), -13);
+  star.material.color.set(0xb3152a).multiplyScalar(1.0 + 1.5 * seg(t, .3, 2.2)); red.intensity = 14 + 46 * seg(t, .3, 2.2);
+  sheets.forEach((m) => { m.position.x = m.userData.x + m.userData.v * t; });
+  A.opacity = seg(t, .35, .5); B.opacity = seg(t, 1.3, .5); B.display = A.display = 'inline-block'; B.transform = `translateX(${(1 - seg(t, 1.3, .8, ease.outCubic)) * 3}vw)`;
+} });
+</script></body></html>
