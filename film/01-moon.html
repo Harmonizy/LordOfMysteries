@@ -1,0 +1,19 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>A room, a window, a red moon</title><link rel="stylesheet" href="../style-tests/fonts/fonts.css"><link rel="stylesheet" href="../style-tests/lib/page.css">
+<script type="importmap">{"imports":{"three":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/build/three.module.min.js","three/addons/":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import { THREE, engrave, M, SUIT, BW, add, box, cyl, lathe, caption, ease, seg, lerp, rng, noise, clamp01 } from './lib/engrave.js';
+import { gentleman, mesh, faceUV, canvasTex, gear, paintedFace } from '../style-tests/lib/man3d.js';
+await engrave({ duration: 6.7, fov: 30, moon: { p: [-.6, 6.6, -30], r: 3.3 }, dark: .25, keyI: .9, key: [-3, 5, 7], amb: .28, etch: 2.4, revealFrom: .22 }, async ({ scene, camera, ambient }) => {
+  const B = new THREE.MeshBasicMaterial({ color: 0x050505 }), W = M(0x6f6f6f), D = M(0x4a4a4a), F = M(0x999999);
+  box(scene, 9, 14, .5, W, -6.2, 0, -3); box(scene, 9, 14, .5, W, 6.2, 0, -3); box(scene, 4, 6, .5, W, 0, 6.6, -3); box(scene, 4, 4, .5, W, 0, -4.2, -3);
+  for (const x of [-1.72, 1.72]) box(scene, .2, 5.9, .3, F, x, .7, -2.8); for (const y of [-2.15, 3.55]) box(scene, 3.8, .24, .4, F, 0, y, -2.75); box(scene, .1, 5.6, .14, F, 0, .7, -2.9); for (const y of [-.3, 1.6]) box(scene, 3.4, .1, .14, F, 0, y, -2.9);
+  for (let i = 0; i < 9; i++) box(scene, .05, 14, .06, B, -8 + i * .75, 0, -2.72), box(scene, .05, 14, .06, B, 2.6 + i * .75, 0, -2.72);
+  const cur = [-1, 1].map((s) => { const g = new THREE.PlaneGeometry(2.1, 7.4, 60, 24), m = add(scene, g, M(0xb8b8b8, { side: THREE.DoubleSide }), s * 2.35, .35, -2.3); m.userData = { s, p: g.attributes.position.array.slice() }; return m; }); const rod = cyl(scene, .06, .06, 8, D, 0, 4.0, -2.3); rod.rotation.z = Math.PI / 2;
+  // the desk: a book, a candle that has just gone out, a watch
+  box(scene, 9, .22, 3, D, 0, -2.6, -.4); const bk = new THREE.Group(); scene.add(bk); bk.position.set(-.9, -2.4, .1); bk.rotation.y = .25; for (const s of [-1, 1]) { const p = box(bk, 1.05, .1, 1.4, M(0xf2f2f2), s * .53, .06, 0); p.rotation.z = s * .07; for (let i = 0; i < 9; i++) box(bk, .75, .012, .02, M(0x444444), s * .53, .125, -.5 + i * .12).rotation.z = s * .07; }
+  cyl(scene, .13, .13, .8, M(0xe8e8e8), 1.5, -2.1, .1); cyl(scene, .42, .34, .08, D, 1.5, -2.47, .1); cyl(scene, .012, .012, .12, D, 1.5, -1.65, .1);
+  const red = new THREE.SpotLight(0xff1020, 900, 30, .42, .5, 1.6); red.position.set(1.6, 7, -12); red.target.position.set(-.3, -2.5, .5); red.castShadow = true; red.shadow.mapSize.set(2048, 2048); red.shadow.bias = -.001; scene.add(red, red.target);
+  return (t) => { cur.forEach((m) => { const P = m.geometry.attributes.position, q = m.userData.p, s = m.userData.s; for (let i = 0; i < P.count; i++) { const x = q[i * 3], y = q[i * 3 + 1], f = (3.7 - y) / 7.4, w = s < 0 ? 1 : .55; P.setX(i, x * (1 - .25 * f) - s * (Math.sin(t * .9 + 1) * .5 + .5) * .7 * f * f * w); P.setZ(i, .16 * Math.sin(x * 15 + f * 1.5) + .75 * w * f * f * (Math.sin(t * 1.1 - f * 2) * .5 + .5)); } P.needsUpdate = true; m.geometry.computeVertexNormals(); });
+    red.intensity = 900 * seg(t, 1.2, 2.4); const k = ease.inOutSine(t / 6.7); camera.position.set(lerp(-.9, .3, k), lerp(-.1, .1, k), lerp(9.8, 8.6, k)); camera.lookAt(lerp(-.1, .1, k), lerp(-.5, -.1, k), -3); };
+});
+</script></body></html>
