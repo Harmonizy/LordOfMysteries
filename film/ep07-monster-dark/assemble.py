@@ -4,7 +4,7 @@ D, MIX, OUT = sys.argv[1:4]; S = json.load(open(D + '/plan.json')); FPS = 12; k 
 BASE = "colorbalance=rs=.015:gs=-.006:bs=-.008:rh=.010:gm=-.008:bh=-.014,curves=all='0/0.018 0.25/0.24 0.75/0.768 1/0.972'"
 FADE = {'s01-run': (.35, 0), 's04-card': (0, .12), 's11-rule': (.25, 0), 's13-shop': (.25, 0), 's19-trance': (.3, 0), 's25-trust': (.35, 0), 's26-ember': (0, 0), 's31-hattie': (.3, 0), 's32-ask': (.35, 0), 's34-sum': (.35, 0), 's35-bottles': (.25, 0), 's38-end': (.4, 1.3)}
 # the end card is printed in spot blue; her colour is teal
-TINT = {'s38-end': ',huesaturation=hue=-34:saturation=-.18:colors=b'}
+TINT = {'s38-end': ",format=gbrp,geq=r='r(X,Y)-0.10*max(0,b(X,Y)-r(X,Y))':g='g(X,Y)+0.34*max(0,b(X,Y)-r(X,Y))':b='b(X,Y)-0.36*max(0,b(X,Y)-r(X,Y))',format=yuv444p"}
 cmd, fc = ['ffmpeg', '-v', 'error', '-y'], ''
 for i in range(k):
     n = S[i][0]; f = at[i + 1] - at[i]; a, b = FADE.get(n, (0, 0)); L = f / FPS; cmd += ['-i', f'{D}/{n}.mp4']
