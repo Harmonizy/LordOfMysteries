@@ -1,4 +1,4 @@
-# MakeHuman data (CC0, npm package ara3d-data, assets/) -> one rigged figure (.bin): build.py THIS_DIR ASSETS OUT outfit hair|- shoes|- NUMPY_DIR [target=k,...]
+# MakeHuman data (CC0, npm package ara3d-data, assets/) -> one rigged figure (.bin): build.py THIS_DIR ASSETS OUT outfit hair|- shoes|- NUMPY_DIR [target=k,...]; FIG=f in the environment builds on the female base
 import sys,json,struct; W,A,OUT,OUTFIT,HAIR,SHOES=sys.argv[1:7]; sys.path.insert(0,W); sys.path.append(sys.argv[7])
 import numpy as np; from pack import load
 def arr(f):
@@ -11,7 +11,10 @@ def tgt(n,k):
         assert i.max(initial=0)<nv0,(n,i.max())
         for ax,q in enumerate('xyz'): P[i,ax]+=(np.cumsum(T[q+'lo'][a:a+c].astype('i8')|(T[q+'hi'][a:a+c].astype('i8')<<8))&0xffff).astype('u2').view('<i2')*s*k
 Y='macrodetails/'; U=Y+'universal-male-young-averagemuscle-'
-for n,k in [(Y+'caucasian-male-young',.7),(Y+'asian-male-young',.3),(U+'averageweight',.45),(U+'minweight',.55),(Y+'proportions/male-young-averagemuscle-minweight-idealproportions',.8),(Y+'height/male-young-averagemuscle-averageweight-maxheight',.25)]: tgt(n,k)
+import os; FEM=os.environ.get('FIG')=='f'; UF=Y+'universal-female-young-averagemuscle-'
+MALE=[(Y+'caucasian-male-young',.7),(Y+'asian-male-young',.3),(U+'averageweight',.45),(U+'minweight',.55),(Y+'proportions/male-young-averagemuscle-minweight-idealproportions',.8),(Y+'height/male-young-averagemuscle-averageweight-maxheight',.25)]
+FEMALE=[(Y+'caucasian-female-young',.6),(Y+'asian-female-young',.4),(UF+'averageweight',.4),(UF+'minweight',.6),(Y+'proportions/female-young-averagemuscle-minweight-idealproportions',.8)]
+for n,k in (FEMALE if FEM else MALE): tgt(n,k)
 if len(sys.argv)>8:
     for kv in sys.argv[8].split(','): n,k=kv.split('='); tgt(n,float(k))
 J={k:P[v].mean(0) for k,v in bm['joints'].items()}; bones={b['name']:b for b in bm['bones']}

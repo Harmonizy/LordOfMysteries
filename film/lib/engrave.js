@@ -14,7 +14,7 @@ const FRAG = `precision highp float;varying vec2 v;uniform sampler2D C,N;uniform
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return n(p)*.5+n(p*2.1)*.3+n(p*4.3)*.2;}
 float ln(float c,float w){float d=abs(fract(c)-.5)*2.;return smoothstep(w+.16,w-.16,1.-d);}
 void main(){vec2 p=v*vec2(1920.,1080.);vec3 c=texture2D(C,v).rgb;vec4 N4=texture2D(N,v);vec3 nn=N4.xyz*2.-1.;float on=N4.a;
- float L=pow(clamp(dot(c,vec3(.3,.6,.1)),0.,1.),.45);float red=smoothstep(.25,.6,(c.r-c.g)/(c.r+.02))*step(.02,c.r)*on;if(red>.5)L=clamp(L*1.6,0.,.66);
+ float L=pow(clamp(dot(c,vec3(.3,.6,.1)),0.,1.),.45);float red=smoothstep(.25,.6,(c.r-c.g)/(c.r+.02))*step(.02,c.r)*on;float blu=smoothstep(.25,.6,(c.b-c.r)/(c.b+.02))*step(.02,c.b)*on;if(max(red,blu)>.5)L=clamp(L*1.6,0.,.66);
  vec2 q=p+vec2(nn.y*26.,nn.x*26.)*on;float wob=(fb(p*.03)-.5)*.6,d=1.-L,k=0.;
  float a1=(q.y*.94+q.x*.34)/7.+wob+nn.x*1.6*on,a2=(q.y*.80-q.x*.60)/7.5+wob,a3=(q.x*.95+q.y*.2)/7.5+wob;
  k=max(k,ln(a1,clamp(d*1.15-.10,0.,.92))*step(.12,d));k=max(k,ln(a2,clamp(d*1.2-.52,0.,.85))*step(.45,d));k=max(k,ln(a3,clamp(d*1.4-.92,0.,.9))*step(.70,d));
@@ -25,7 +25,7 @@ void main(){vec2 p=v*vec2(1920.,1080.);vec3 c=texture2D(C,v).rgb;vec4 N4=texture
  if(rain>0.){for(int i=0;i<2;i++){float g=i==0?11.:23.,rx=p.x+p.y*.14+float(i)*5.,co=floor(rx/g),rs=h(vec2(co,3.+float(i))),yy=p.y/(300.+260.*rs+float(i)*240.)+t*(1.9+rs)+rs*7.,ry=fract(yy);k*=1.-.8*smoothstep(0.,.05,ry)*smoothstep(.22,.05,ry)*step(h(vec2(co,floor(yy))),rain)*smoothstep(.5,.2,abs(fract(rx/g)-.5)*g/3.2);}}
  vec3 paper=vec3(.875,.825,.715)*(1.-.12*fb(p*.004)-.05*n(p*.9));float f=smoothstep(.0,.10,min(min(v.x,1.-v.x)*1.78,min(v.y,1.-v.y))+(fb(p*.02)-.5)*.05);k*=f;
  float r0=fb(p*.0045)*.55+.45*length((v-.5)*vec2(1.3,1.))+.10*n(p*.05),rv=smoothstep(0.,.10,reveal*1.25-r0);k*=rv;k=max(k,smoothstep(.05,.0,abs(reveal*1.25-r0-.03))*.55*step(.001,reveal)*step(reveal,.999)*n(p*.12));
- vec3 ink=mix(vec3(.115,.085,.070),vec3(.55,.075,.095),max(red,mo));k*=.93+.07*n(p*.6);vec3 o=mix(paper,ink,k);
+ vec3 ink=mix(mix(vec3(.115,.085,.070),vec3(.55,.075,.095),max(red,mo)),vec3(.055,.170,.430),blu);k*=.93+.07*n(p*.6);vec3 o=mix(paper,ink,k);
  float b=burn*1.35-r0;o=mix(o,vec3(.045,.03,.028),smoothstep(0.,.06,b)*step(.001,burn));o=mix(o,vec3(.36,.10,.05),smoothstep(.05,0.,abs(b))*step(.001,burn)*.8);gl_FragColor=vec4(o,1.);}`;
 export async function engrave({ duration, fov = 24, moon = null, cloud = 1, dark = 0, rain = 0, key = [-6, 6, 8], keyI = 3.1, amb = .35, sh = 9, etch = 1.4, revealFrom = 0 }, build) {
   await Promise.all([...document.fonts].map((f) => f.load()));
