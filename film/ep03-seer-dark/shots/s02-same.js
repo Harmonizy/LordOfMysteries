@@ -1,0 +1,7 @@
+// The same man, the same power; light from the wrong side
+import * as D from '../dark.js';
+const { THREE, engrave, M, BW, SUIT, add, box, cyl, lathe, ease, seg, lerp, rng, noise, clamp01, tube, canvasTex, mesh, V, RED, FEET, GLOW, bump, blinks, plaque, person, glove, cat, coin, cane, table, candle, bottle, room, at, duration, bar, PILE, monster, eye, glassWall, pendulum, crack } = D;
+await engrave({ duration, fov: 24, dark: .85, keyI: .35, key: [-6, 4, 8], amb: .10, sh: 9, etch: .7, revealFrom: .2 }, async ({ scene, camera }) => {
+  room(scene, -8); const m = await person('noah'); scene.add(m); const p = new THREE.PointLight(0xffffff, 34, 16, 1.3); p.position.set(-2.6, -3.0, 3.6); scene.add(p); const pd = pendulum(scene, () => .02, { s: 1.6, trail: 0, n: 30 }), hp = V(); m.R.to(-2, -5.5, .5);
+  return (t) => { const lo = seg(t, at(9.6), 1.0, ease.inOutSine), sw = lerp(1.5, .5, lo) * Math.sin(t * 2.3) + 2.0 * lo; m.L.to(2.1, -5.2, .8); hp.set(sw * .1, 4.5, 4.2); pd.step(t, V(sw, -.55 + .10 * sw * sw, 4.2), hp); m.head.rotation.set(lerp(.10, -.03, lo), .10 * Math.sin(t * 2.3) * (1 - lo), 0); m.set({ gazeX: .16 * Math.sin(t * 2.3) * (1 - lo), blink: Math.max(.1, blinks(t, 1.2, 3.0)), smile: 1.1 * lo, brow: lerp(.1, -.7, lo) }); p.intensity = 34 * (1 + .08 * noise(t * 6, 3)); const k = ease.inOutSine(t / duration); camera.position.set(lerp(-1, .1, k), lerp(-1.3, -.4, k), lerp(14, 10.6, k)); camera.lookAt(0, lerp(-.8, -.45, k), 0); };
+});

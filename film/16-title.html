@@ -1,0 +1,12 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>End card</title><link rel="stylesheet" href="../style-tests/fonts/fonts.css"><link rel="stylesheet" href="../style-tests/lib/page.css">
+<script type="importmap">{"imports":{"three":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/build/three.module.min.js","three/addons/":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import { THREE, engrave, M, SUIT, BW, add, box, cyl, lathe, caption, ease, seg, lerp, rng, noise, clamp01 } from './lib/engrave.js';
+import { gentleman, mesh, faceUV, canvasTex, gear, paintedFace } from '../style-tests/lib/man3d.js';
+caption('&nbsp;', 'left:14%;right:14%;top:59vh;height:35vh;mix-blend-mode:normal;background:#cdc0a0;filter:blur(3.2vh);opacity:.93').id = 'p'; caption('ราชันเร้นลับ', 'left:0;right:0;text-align:center;top:60vh;font:400 12.5vh/1.4 Chonburi').id = 'a'; caption('LORD OF MYSTERIES', 'left:0;right:0;text-align:center;top:78vh;font:600 3.7vh/1.4 Trirong;letter-spacing:.42em;text-indent:.42em').id = 'b'; caption('ซีซัน 2 Faceless · มกราคม 2027', 'left:0;right:0;text-align:center;top:85vh;font:600 4.6vh/1.5 Trirong;color:#7c0e1b').id = 'c';
+const A = ['a', 'b', 'c', 'p'].map((i) => document.getElementById(i).style);
+await engrave({ duration: 8.2, fov: 26, moon: { p: [0, -2.5, -30], r: 5.4 }, cloud: .25, keyI: 2.8, etch: 1.5, revealFrom: .12 }, async ({ scene, camera, U }) => {
+  const m = await gentleman(SUIT(), { body: false }), hat = m.hat; scene.add(hat); hat.rotation.x = .06; const tb = lathe(scene, [[0, -.55], [2.5, -.55], [2.62, -.42], [2.5, -.3], [0, -.3]], M(0x8a8a8a), 80);
+  return (t) => { const k = ease.inOutSine(t / 6.8); hat.position.set(0, -.28 + 3.2 * (1 - seg(t, .9, 1.1, ease.inCubic)) * (t < 2 ? 1 : 0), 0); hat.visible = t > .9; hat.rotation.y = lerp(-.4, .2, k); hat.scale.set(1.02, .9, 1.1); A[3].opacity = .93 * seg(t, 1.7, .6); A[0].opacity = seg(t, 1.9, .5); A[1].opacity = seg(t, 2.6, .6); A[2].opacity = seg(t, 3.3, .6); camera.position.set(0, 1.1, lerp(12.2, 11.2, k)); camera.lookAt(0, -.75, 0);  };
+});
+</script></body></html>

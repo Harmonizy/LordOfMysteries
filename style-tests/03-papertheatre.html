@@ -1,0 +1,35 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>03 pop-up paper theatre</title><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="lib/page.css"></head><body>
+<script type="module">
+import * as K from './lib/kit.js';
+const { W, H, TAU, mk, text, seg, ease, lerp, rng, noise, spring, clamp01, fool, FOOL, monster, tentacle, grain, blotch, run2d, quad, finish, fonts } = K;
+// Cut card in stacked layers, each with its own shadow; the book pops open and the camera pushes through.
+const g8 = grain(512, 512, 4, 34, 236, 500);
+function layer(color, shape, edge = 'rgba(255,255,255,.35)') { const c = mk(2500, 1500), g = c.getContext('2d'); g.translate(1250, 750); g.fillStyle = color; g.beginPath(); shape(g); g.fill('evenodd'); g.lineWidth = 3; g.strokeStyle = edge; g.stroke(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .55; g.globalCompositeOperation = 'source-atop'; g.fillStyle = g.createPattern(g8, 'repeat'); g.globalAlpha = .28; g.fillRect(0, 0, 2500, 1500); return c; }
+const scallop = (y, r, seed) => (g) => { const q = rng(seed); g.moveTo(-1250, 760); g.lineTo(-1250, y); let x = -1250; while (x < 1250) { const w = r * (1.2 + q()); g.arc(x + w / 2, y + q() * 20, w / 2, Math.PI, 0); x += w; } g.lineTo(1250, 760); g.closePath(); };
+const town = (y, seed, lo, hi) => (g) => { const q = rng(seed); g.moveTo(-1250, 760); let x = -1250; while (x < 1250) { const w = 80 + q() * 110, h = lo + q() * (hi - lo), s = q(); g.lineTo(x, y - h); if (s < .4) { g.lineTo(x + w * .5, y - h - w * (1 + q())); } else if (s < .7) { g.lineTo(x + w * .2, y - h); g.lineTo(x + w * .2, y - h - 60); g.lineTo(x + w * .4, y - h - 60); g.lineTo(x + w * .4, y - h); } x += w; g.lineTo(x, y - h); } g.lineTo(1250, 760); g.closePath(); q(); for (let i = 0; i < 60; i++) { const a = -1200 + q() * 2400, b = y - q() * lo * .8 + 10; g.rect(a, b, 14, 24); } };
+const arch = (rx, ry, top) => (g) => { g.rect(-1250, -750, 2500, 1500); g.moveTo(-rx, 760); g.lineTo(-rx, top + ry); g.bezierCurveTo(-rx, top + ry * .3, -rx * .45, top + ry * .1, 0, top); g.bezierCurveTo(rx * .45, top + ry * .1, rx, top + ry * .3, rx, top + ry); g.lineTo(rx, 760); g.closePath(); };
+const curtain = (g) => { g.rect(-1250, -750, 2500, 1500); const n = 9; g.moveTo(-800, 760); g.lineTo(-800, -430); for (let i = 0; i < n; i++) { const x = -800 + i * 1600 / n, w = 1600 / n; g.quadraticCurveTo(x + w / 2, -330 - Math.abs(i - 4) * 16, x + w, -430); } g.lineTo(800, 760); g.closePath(); };
+const moon = layer('#ff6f59', (g) => { g.arc(0, 0, 230, 0, TAU); }), ray = layer('#ffd9a0', (g) => { for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; g.moveTo(Math.cos(a - .06) * 262, Math.sin(a - .06) * 262); g.lineTo(Math.cos(a) * (i % 2 ? 360 : 440), Math.sin(a) * (i % 2 ? 360 : 440)); g.lineTo(Math.cos(a + .06) * 262, Math.sin(a + .06) * 262); g.closePath(); } });
+const man = mk(1000, 1000); { const g = man.getContext('2d'); g.translate(500, 860); g.scale(1.15, 1.15); fool(g, { body: '#16324a', shirt: '#fff4dc', tie: '#ff6f59', lapelL: '#0f2538', lapelR: '#0f2538', collar: '#1f4763', head: '#fff4dc', crown: '#16324a', band: '#ff6f59', brim: '#0f2538' }); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .25; g.fillStyle = g.createPattern(g8, 'repeat'); g.fillRect(0, 0, 1000, 1000); }
+const L = [ // [image, depth, y offset, shadow, pop order]
+  [layer('#f7d9b0', scallop(60, 260, 5)), 9, 0, 14, 1], [layer('#8fc7bd', town(300, 6, 140, 330)), 7, 20, 18, 2], [layer('#4d9a99', town(400, 9, 120, 280)), 5.4, 20, 22, 3], ['man'], [layer('#e98b3d', scallop(370, 190, 12)), 3.1, 20, 28, 5], [layer('#b53a2c', scallop(440, 230, 21)), 2.35, 20, 34, 6], [layer('#1c5560', arch(760, 520, -560)), 1.9, 0, 40, 0], [layer('#123c47', curtain), 1.45, 0, 46, 0]];
+const letters = (s, size, col) => { const c = mk(1700, size * 2), g = c.getContext('2d'); text(g, s, 850, size * 1.35, size, 'Chonburi', col, { align: 'center' }); return c; };
+const A = letters('ยิ่งแข็งแกร่ง', 116, '#fff4dc'), B = letters('ยิ่งใกล้เป็นปีศาจ', 140, '#fff4dc');
+const beasts = [[-330, 150, -2.3, 520, 1], [320, 160, -.8, 560, -1], [-250, 230, -2.8, 430, 1.3], [260, 230, -.3, 440, -1.3], [-120, 0, -2.0, 520, .9], [130, 0, -1.1, 520, -.9]];
+run2d((g, t) => {
+  g.fillStyle = '#fbe9cd'; g.fillRect(0, 0, W, H);
+  const cam = lerp(-.55, .28, ease.inOutSine(t / 5)), pan = lerp(70, -50, t / 5);
+  const put = (img, z, x, y, sh, rot = 0, sy = 1, ox = 0) => { const s = 2.1 / (z / 3 + 1.4 - cam) + (z > 6 ? .25 : 0); g.save(); g.translate(W / 2 + pan * s * 2 / z * 1.2 + x * s, H / 2 + y * s); g.scale(s, s * sy); g.rotate(rot); g.shadowColor = 'rgba(20,20,40,.42)'; g.shadowBlur = sh * 1.3; g.shadowOffsetX = sh * .7; g.shadowOffsetY = sh * .8; g.drawImage(img, -img.width / 2, -img.height / 2); g.restore(); };
+  const up = (i) => (1 - spring(t, .02 + i * .1 - .75, { freq: 1.5, damping: .55 })) * 900;
+  put(ray, 11, 0, -190 + up(.5) * .3, 6, t * .22); put(moon, 10, 0, -190 + up(.5) * .3, 14, 0);
+  for (const l of L) {
+    if (l[0] === 'man') { const k = seg(t, 1.7, 1.3, ease.outBack), s0 = 2.1 / (4.2 / 3 + 1.4 - cam); g.save(); g.translate(W / 2 + pan * .5, H / 2 + (75 + up(4)) * s0); g.scale(s0, s0); g.shadowColor = 'rgba(20,20,40,.45)'; g.shadowBlur = 26; g.shadowOffsetX = 16; g.shadowOffsetY = 18; beasts.forEach(([x, y, a, len, c], i) => { if (k > .01) { g.fillStyle = i % 2 ? '#7c2a56' : '#5a1f49'; tentacle(g, x * .5, y, a, len * 1.05 * k, 120, t * 1.7 + i, c); } }); g.drawImage(man, -500, -560); g.restore(); continue; }
+    put(l[0], l[1], 0, l[2] + (l[4] ? up(l[4]) : 0), l[3]);
+  }
+  const a = seg(t, .3, .5, ease.outBack), b = seg(t, 1.6, .5, ease.outBack);
+  g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 10; g.shadowOffsetX = 7; g.shadowOffsetY = 10;
+  if (a > 0) { g.save(); g.translate(W / 2, 830); g.scale(1, a); g.drawImage(A, -850, -157); g.restore(); }
+  if (b > 0) { g.save(); g.translate(W / 2, 985); g.scale(1, b); g.drawImage(B, -850, -190); g.restore(); }
+  g.shadowColor = 'transparent';
+});
+</script></body></html>
