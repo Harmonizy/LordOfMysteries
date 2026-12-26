@@ -3,8 +3,8 @@ import json, os, subprocess, sys
 D, MIX, OUT = sys.argv[1:4]; S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots.json')))['starts']; FPS = 24
 BASE = "colorbalance=rs=.02:gs=-.008:bs=-.01:rh=.012:gm=-.012:bh=-.02,curves=all='0/0.022 0.25/0.235 0.75/0.765 1/0.965'"
 CARD = 'eq=saturation=.95:brightness=.01'
-GRADE = {'s03-card': CARD, 's12-chill': 'eq=saturation=.86:contrast=1.02', 's15-void': 'eq=saturation=.84:contrast=1.03', 's23-clown': CARD}
-FADE = {'s01-gold': (.4, 0), 's10-dream': (.35, 0), 's15-void': (.2, 0), 's19-dawn': (.5, 0), 's20-ask': (.25, 0), 's24-end': (0, 1.6)}
+GRADE = {'s04-card': CARD, 's32-swindler': CARD, 's05-mira': 'eq=saturation=.90', 's26-lid': 'eq=saturation=.80:brightness=-.02', 's27-laugh': 'eq=saturation=.84'}
+FADE = {'s01-pass': (.35, 0), 's14-eyes': (.25, 0), 's24-method': (.2, 0), 's26-lid': (.5, 0), 's27-laugh': (0, .4), 's30-pocket': (.4, 0), 's33-end': (0, 1.6)}
 cmd, fc = ['ffmpeg', '-v', 'error', '-y'], ''; k = len(S) - 1
 for i in range(k):
     n = S[i][0]; f = round((S[i + 1][1] - S[i][1]) * FPS); a, b = FADE.get(n, (0, 0)); L = f / FPS; cmd += ['-i', f'{D}/{n}.mp4']
