@@ -1,0 +1,8 @@
+// The door of her own room, without its knob
+import * as C from '../cast.js';
+const { THREE, engrave, M, add, box, cyl, lathe, ease, seg, lerp, rng, noise, clamp01, tube, canvasTex, V, RED, GLOW, bump, blinks, plaque, candle, table, room, at, duration, BLUE, BL, label, fig, broker, clockmaker, watch, chain, soli, tag, treasure, shop, rings, eyesInDark, handAt, spark, chair, reach, bubble, shadow, loot, goldTooth, cop, band, bell, pound } = C;
+const N = plaque('…', 'right:12%;top:20vh;font:400 9vh/1.2 Chonburi;');
+await engrave({ duration, fov: 20, keyI: 2.6, amb: .38, cloud: 0, key: [-5, 6, 9], etch: 0 }, async ({ scene, camera }) => {
+  const m = await fig('mira'); m.position.set(0, 0, -.2); scene.add(m); const s = new THREE.Shape(); s.moveTo(-9, -7); s.lineTo(9, -7); s.lineTo(9, 7); s.lineTo(-9, 7); s.closePath(); const h = new THREE.Path(); h.absarc(.36, .02, .62, 0, 6.2832, true); s.holes.push(h); add(scene, new THREE.ExtrudeGeometry(s, { depth: .25, bevelEnabled: false }), M(0x7a7a7a), 0, 0, 1.6); for (const x of [-4.2, -2.4, 3.1, 5.0]) box(scene, .06, 14, .06, M(0x2a2a2a), x, 0, 1.88); const pl = add(scene, new THREE.TorusGeometry(.72, .12, 12, 60), M(0xc8c8c8), .36, .02, 1.88); for (let i = 0; i < 4; i++) add(scene, new THREE.SphereGeometry(.05, 10, 8), GLOW(0), .36 + Math.cos(i * 1.571 + .785) * .72, .02 + Math.sin(i * 1.571 + .785) * .72, 2.0);
+  return (t) => { m.head.rotation.set(0, .02, 0); m.R.to(-2, -5, 1); m.L.to(2, -5, 1); const L = seg(t, .5, .14) - 2 * seg(t, 1.0, .16) + seg(t, 1.5, .14); m.set({ gazeX: .3 * L, brow: -1, blink: Math.max(bump(t, 1.72, .1), bump(t, 1.95, .1)) }); N.show(seg(t, 1.5, .2)); camera.position.set(.5, .1, 13); camera.lookAt(.5, 0, 0); };
+});
