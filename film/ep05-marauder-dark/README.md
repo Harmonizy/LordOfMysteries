@@ -20,7 +20,7 @@ Invented for the film: all characters and events, and the sleepwalking thefts. F
 
 ## Hands
 
-`../lib/figure/figure.js` now limits every wrist (about 43 degrees of fold, 17 of tilt, 89 of forearm roll) and every elbow, and swings the elbow round to help. Episode 4 was rendered before this, so a new render of it will differ slightly in the hands.
+`../lib/figure/figure.js` now limits every wrist (about 43 degrees of fold, 17 of tilt, 89 of forearm roll) and every elbow, and swings the elbow round to help. Episode 4 was rendered before this, so a new render of it will differ slightly in the hands. `face.js` also drew one stray line beside open mouths and no outline round them; both are fixed.
 
 ## Build
 
