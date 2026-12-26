@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css"><style>html,body{margin:0;background:#111}canvas{display:block}</style><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { nyx, pot, act, drawing, key, W, H, rnd } from './nyx.js'; import { street, paper } from './back.js';
+await Promise.all([...document.fonts].map((f) => f.load())); const cv = document.getElementById('c'), g = cv.getContext('2d'), bg = street(), pp = paper(), FONT = "'Bai Jamjuree','Loma','Garuda',sans-serif";
+// The camera moves on every frame; the drawing only changes `rate` times a second.
+function scene(t, rate, cx, s0) { const n = Math.floor(t * rate + 1e-6), T = n / rate, z = key(t, [[0, 1], [3, 1.03], [6.2, 1.05], [9.2, 1.22], [10, 1.23]]), hit = t > 4.72 && t < 5.1 ? (5.1 - t) / .38 : 0, sx = hit * 12 * Math.sin(t * 90), sy = hit * 10 * Math.cos(t * 77), py = key(t, [[6.2, 0], [9.2, 70]]); drawing(n);
+  g.save(); g.translate(cx, 540); g.save(); const b = 1.06 + (z - 1) * .5; g.scale(b, b); g.translate(-960 + sx * .5, -540 + sy * .5); g.drawImage(bg, 0, 0, W, H); g.restore(); g.scale(s0 * z, s0 * z); g.translate(sx, -205 + sy + py); nyx(g, T); pot(g, T); g.restore(); }
+function finish() { g.save(); g.globalCompositeOperation = 'multiply'; g.drawImage(pp, 0, 0, W, H); const v = g.createRadialGradient(960, 520, 520, 960, 540, 1180); v.addColorStop(0, '#fff'); v.addColorStop(1, '#8d86a0'); g.fillStyle = v; g.fillRect(0, 0, W, H); g.restore(); }
+const text = (s, x, y, px, col = '#f6ecd8', w = 600) => { g.font = `${w} ${px}px ${FONT}`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = px * .22; g.strokeStyle = 'rgba(20,20,36,.85)'; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); };
+window.frame = (i, mode) => { const t = i / 24; g.setTransform(1, 0, 0, 1, 0, 0); if (mode === 'compare') { [[24, 320, 'ลื่น'], [12, 960, 'แบบอนิเมะ'], [8, 1600, 'แบบ stop-motion']].forEach(([r, x, s]) => { g.save(); g.beginPath(); g.rect(x - 320, 0, 640, 1080); g.clip(); scene(t, r, x + 25, .78); g.restore(); }); finish(); g.fillStyle = '#15172a'; g.fillRect(636, 0, 8, 1080); g.fillRect(1276, 0, 8, 1080); [[24, 320, 'ลื่น'], [12, 960, 'แบบอนิเมะ'], [8, 1600, 'แบบ stop-motion']].forEach(([r, x, s]) => { text(`${r} ภาพ/วินาที`, x, 74, 46); text(s, x, 122, 30, '#e8c58c', 500); }); }
+  else { scene(t, +mode, 1000, 1); finish(); if (t > 6.3 && t < 7.7) text('เสียใจด้วยนะ', 960, 985, 54); if (t > 7.95 && t < 9.8) text(t < 8.65 ? 'อ๋อ' : 'อ๋อ ยังไม่ถึงวันสินะ', 960, 985, 54); } return true; };
+await document.fonts.ready; window.ready = true;
+</script>
