@@ -21,3 +21,5 @@ function build() {
   set('room', (g) => { plane(g, 44, 44, M(plank('#7f7466', 10, 3, 3)), 0, 0, 0, -PI / 2); const w = M(brick('#8b8a8d', 4, 3)); plane(g, 44, 34, w, 0, 17, -16); plane(g, 44, 34, w, -20, 17, 0, 0, PI / 2); plane(g, 44, 34, w, 20, 17, 0, 0, -PI / 2); for (const x of [-20, 20]) box(g, 1, 1.6, 44, P('#4b4a50'), x, .8, 0); box(g, 44, 1.6, 1, P('#4b4a50'), 0, .8, -15.8); });
 }
 export const load = async () => { await K.load(); build(); };
+/** The lion for a manga page: a paler mane, so it does not melt into its own shadow and turn into a bear. Everywhere else it keeps its colours. */
+export const lion = (x, y, z, o = {}, page = false) => { const g = K.lion(x, y, z, o); g.traverse((m) => { if (!m.isMesh) return; const u = m.userData; if (u.mane === undefined) { u.mane = !!m.material.color && m.material.color.getHexString() === P('#7a4e2c').color.getHexString(); u.own = m.material; } if (u.mane) m.material = page ? P('#b5a08a') : u.own; }); return g; };
