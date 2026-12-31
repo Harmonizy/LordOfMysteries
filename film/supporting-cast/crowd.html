@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../../style-tests/fonts/fonts.css"><style>html,body{margin:0}canvas{display:block}</style><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// every faceless passer-by, with the number that calls them (crowd.js)
+import { person } from '../lib/draw2d/people.js'; import { crowd, HEADS, differ } from '../lib/draw2d/crowd.js'; import { drawing } from '../lib/draw2d/pen.js';
+await Promise.all([...document.fonts].map((f) => f.load())); const g = document.getElementById('c').getContext('2d'); g.fillStyle = '#dccfb4'; g.fillRect(0, 0, 1920, 1080); const bad = differ([...Array(HEADS)].map((_, i) => i)); if (bad.length) throw new Error('alike: ' + JSON.stringify(bad));
+for (let n = 0; n < HEADS; n++) { const x = 50 + (n % 20) * 95.5, y = 340 + Math.floor(n / 20) * 356, c = crowd(n), s = .152, f = 1740 * c.bh + 160 * (1 - c.bh) - 20; drawing(1); g.save(); g.translate(x, y - f * s); g.scale(s, s); person(g, c, {}, 0); g.restore(); g.fillStyle = '#4a3a2c'; g.font = "600 16px 'Trirong'"; g.textAlign = 'center'; g.fillText(n, x, y + 15); }
+window.ready = true;
+</script>

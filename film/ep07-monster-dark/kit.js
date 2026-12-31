@@ -67,4 +67,4 @@ export const board = (() => { let c; return () => c ||= (() => { c = mk(2400, 13
 /** Words nobody can read, floating off her lips. */
 export const GLYPH = [...'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ']; const RUNE = [...Array(24)].map((_, i) => { const p = []; for (let j = 0; j < 4 + i % 3; j++) p.push([(rnd(i * 9 + j) - .5) * 60, (j / 5 - .5) * 90]); return [p, rnd(i) > .5, [(rnd(i + 40) - .5) * 40, (rnd(i + 50) - .5) * 60]]; });
 export const rune = (g, i, x, y, s, r, col, a = 1) => { const [p, o, d] = RUNE[i % 24]; g.save(); g.globalAlpha *= a; g.translate(x, y); g.rotate(r); g.scale(s, s); g.lineCap = g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = col; g.beginPath(); p.forEach((q, j) => j ? g.lineTo(...q) : g.moveTo(...q)); g.stroke(); g.beginPath(); if (o) g.arc(d[0], d[1], 13, 0, TAU); else { g.moveTo(-34, d[1]); g.lineTo(34, d[1] - 12); } g.stroke(); g.restore(); };
-export const load = async () => { await W3.load(); build(); };
+export const load = async (who) => { await W3.load(who); build(); };
