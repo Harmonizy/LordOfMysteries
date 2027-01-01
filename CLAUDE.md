@@ -30,6 +30,7 @@ It cannot see everything: 2D drawings made inside a shot, and whether `models.js
 ## Where things are
 
 - `film/STATUS.md`: what is published, what comes next, how to publish. Update it when that changes.
+- `film/ep10-apothecary/`: the model for every new film. Follow rule 50 step by step and start from its `kit.js`. `film/check-body.cjs` measures arms and elbows, `film/sheet.sh` shows the motion.
 - `film/cards.json`: the register of cards. `film/model-sheets/README.md`: notes on each approved library and what is still missing.
 - `film/cast2d/`: the 22 leads. `film/supporting-cast/`: the supporting cast.
 - `film/pathways-th.md` (official Thai names) and `film/money-th.md` (money): check every script against both.
