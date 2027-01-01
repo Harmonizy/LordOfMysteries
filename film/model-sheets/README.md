@@ -93,7 +93,7 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Approved:** Hazel scolds and hides the flask, writes a label, pours the flask away, runs, `hazel-acts.jpg` (card 8 of her dark side). 3D `../lib/anime/hazelacts.js`: `scold(z, flask)`, `writeLabel(z, flask, pen, { top, k })`, `pourOut(z, flask, { tip, top })`, `dipPen`, `inkwell`, `basin`. 2D `../lib/draw2d/hazelrun.js`: `runHazel(g, k)`, `runBehind`, `tooLate`, `watch2d`.
 
-**Waiting:** the river harbour in the morning and the paddle steamer, `harbour.jpg` (card 9). `../lib/anime/harbour.js`: `harbour({ gone })`, `leaving(u)` (the steamer with its wake, 0 at the pier, 1 at the bend), `steamer({ turn, t })`, `town()`, `farBank()`; water is `pool(400, 160, RIVER)`. The steamer has the sizes of the [Kingswear Castle](https://paddlesteamers.org/psps-ships/kingswear-castle/technical/): 34.7 m long, 8.5 over the [paddle boxes](https://www.dartmouthrailriver.co.uk/paddle-steamer), wheels 3.0. White of the water must carry the water's mark (`froth`), or an ink line is drawn round it.
+**Approved:** the river harbour in the morning and the paddle steamer, `harbour.jpg` (card 9). `../lib/anime/harbour.js`: `harbour({ gone })`, `leaving(u)` (the steamer with its wake, 0 at the pier, 1 at the bend), `steamer({ turn, t })`, `town()`, `farBank()`; water is `pool(400, 160, RIVER)`. The steamer has the sizes of the [Kingswear Castle](https://paddlesteamers.org/psps-ships/kingswear-castle/technical/): 34.7 m long, 8.5 over the [paddle boxes](https://www.dartmouthrailriver.co.uk/paddle-steamer), wheels 3.0. White of the water must carry the water's mark (`froth`), or an ink line is drawn round it.
 
 ## Sizes (rule 15ค)
 
