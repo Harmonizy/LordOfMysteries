@@ -70,3 +70,5 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 **Approved ("หมอเพียร์ซผ่าน"):** Dr Pierce in 3D with his bag, `pierce-3d.jpg` (card 4 of the Hazel film). `person('pierce')` and `medbag()` in `../lib/anime/cast.js`; `G.carry()`, `G.carry(false)`, `G.think()`. Walking and sitting are not on the sheet.
 
 **Approved ("ร้านเฮเซลผ่าน"):** Hazel's shop on Vlad Street, `hazel-shop.jpg` (card 5 of the Hazel film). `../lib/anime/shop.js`: `shopFront()` stands in the terrace, `shop()` is the room behind it, `SHOP.stand` is where she serves. Eight bottle shapes, six herbs. The sign, the prices and the rules on the boards are made up. Paper and fog looks are not on the sheet.
+
+**Waiting for the director:** medicine flask, spoon and the seven-colour potion, `hazel-remedy.jpg` (card 8 of the Hazel film). `../lib/anime/remedy.js`: `medicine()`, `potion()`, `spoon()`, `hung()`; `inHand()` and `dose()` put them in Hazel's hands. Call `settle()` after tipping a vessel: the level stays flat. Feeding Pip, the Sequence 8 potion and the potion's ingredients are not on the sheet.
