@@ -32,7 +32,7 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Study (led to rule 45):** water. `water-study.jpg` adds one layer at a time to a flood and to puddles after rain. Draw again: `node render.cjs OUTDIR water`.
 
-**Waiting for approval:** the water library (rule 45). No film may use it yet.
+**Approved:** the water library (rule 45; the director: "น้ำผ่าน"). No film uses it yet.
 
 - `water-move.mp4` (12 fps, 5 s): camera moving past puddles, a boy seen only in the mirror, wading in engraving and in manga.
 - Code: `../lib/anime/water.js`. `pool()` makes the water, `wet()` draws a scene with it (`only`: seen in the mirror alone). `u` is scene units per metre, for films.
