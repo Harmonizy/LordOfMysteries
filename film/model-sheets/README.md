@@ -12,4 +12,11 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - Rules: `../lib/anime/terrace.js`. `house(spec)` in metres, `street(n, seed)`, `road(len)`; the same spec always gives the same house. Important places still need a landmark feature of their own (P5).
 - Draw them again: `node render.cjs OUTDIR terrace steps outline street:day street:night street:manga street:seed`.
 
-**Study only, nothing decided:** physically based materials in our print styles. `pbr-study.jpg` (today's paint, plain PBR, PBR reduced to print tones) and `pbr-turn.jpg` (highlights while the camera moves). Code: `pbr.js`; no film may use it until the director takes it into `DIRECTOR.md`. Draw again: `node render.cjs OUTDIR pbr pbrturn`.
+**Study (led to rule 43):** physically based materials in our print styles. `pbr-study.jpg` (today's paint, plain PBR, PBR reduced to print tones) and `pbr-turn.jpg` (highlights while the camera moves). Code: `pbr.js`; films use the library below instead. Draw again: `node render.cjs OUTDIR pbr pbrturn`.
+
+**Waiting for approval:** the material library (rule 43, M6). No film may use it yet.
+
+- `stuff-sheet.jpg` (ten materials, six looks) and `stuff-turn.mp4` (camera swinging round, 12 fps, four seconds played twice).
+- Code: `../lib/anime/stuff.js`. `stuff('brass')` gives the material; `scene.environment = room(renderer, lights)` gives it the shot's own windows and lamps to reflect.
+- `pbr.js` and the `pbr-*` pictures are the earlier study, only for comparing. Still to be designed: wet stone and puddles, silk.
+- Draw again: `node render.cjs OUTDIR stuff`, and `stuffturn:0` … `stuffturn:47`.
