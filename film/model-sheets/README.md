@@ -20,3 +20,5 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - Code: `../lib/anime/stuff.js`. `stuff('brass')` gives the material; `scene.environment = room(renderer, lights)` gives it the shot's own windows and lamps to reflect.
 - `pbr.js` and the `pbr-*` pictures are the earlier study, only for comparing. Still to be designed: wet stone and puddles, silk.
 - Draw again: `node render.cjs OUTDIR stuff`, and `stuffturn:0` … `stuffturn:47`.
+
+**Study only, nothing decided:** shadow mapping in our print styles. `shadow-study.jpg`: size of the shadow frame, bias, edge, and lamps that throw shadows. Code: `shadow.js`; no film may use it until the director takes it into `DIRECTOR.md`. Moving the middle of the shadow frame during a shot changes 0.10 to 0.20 % of the pixels per frame with nothing else moving (`shadowslide:0` … `:5`); snapping it to whole texels still left jumps, a frame locked for the whole shot has none. Draw again: `node render.cjs OUTDIR shadow`.
