@@ -39,8 +39,14 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - In fog, draw with `warm: 1` (`look.js`): lamp light keeps its colour instead of turning yellow-green. Off by default, so ep06 to ep09 draw the same.
 - Draw again: `watermove:0` … `watermove:59`, or one panel with `watermove:30,1`.
 
-**Study only, nothing decided:** things that glow (emissive). `emissive-study.jpg` adds one layer at a time: paint, glow, halo, light on what is around. Draw again: `node render.cjs OUTDIR emissive`.
+**Study (led to rule 46):** things that glow (emissive). `emissive-study.jpg` adds one layer at a time: paint, glow, halo, light on what is around. Draw again: `node render.cjs OUTDIR emissive`.
 
 - `look.js`: `halo` (pixels, 0 = off) spreads light around glowing things and point lights in every style; `hue: 1` lets a lamp colour what it lights. Both are off by default, so ep06 to ep09 draw the same.
 - `lamp.js`: `glow({ tint, halo, fade })`. `fade: 2` keeps a small lamp's light close to it.
 - `cast.js`: the neck was always lit and shone in the dark; `headShadow()` now lets it go dark too.
+
+**Waiting for approval:** the colours of light and the small lights (rule 46). No film may use them yet.
+
+- `light-colours.jpg`: six colours, each with one meaning (`TINT` in `../lib/anime/lamp.js`), in three styles. fire, moon and door are as in ep06 to ep09; spirit, sun and dream are our own choice, not taken from the novel.
+- `glow-move.mp4` (12 fps, 5 s): a spirit passes the face, a lantern is lit, the street lights come on, fire gives way to the door.
+- Code: `spark(name)` in `lamp.js`. Draw again: `tints`, and `glowmove:0` … `glowmove:59`, or one panel with `glowmove:30,1`.

@@ -1,9 +1,13 @@
 // Lamps that throw shadows (DIRECTOR.md, rule 44), and the hand lantern. Metres; u = units per metre (films: 9.1).
 // Draw with { fit: 1, sunk: .1 }: fit sets the shadow offset from the size of the shadow frame (S5), sunk dims the sky light so the lamp leads (S1).
 // Keep focus and reach the same for the whole shot (S4).
-import { THREE, V, paint, add, cyl, lathe } from './look.js'; import { stuff } from './stuff.js';
+import { THREE, V, paint, add, cyl, lathe, ball } from './look.js'; import { stuff } from './stuff.js';
 /** Light at a point, all around. full: metres at which it is as bright as the sun; it fades slowly behind that. */
 export const glow = ({ power = 1, full = 3, fade = .8, size = 1024, u = 1, tint = '#f2b860', halo = .5 } = {}) => { const l = new THREE.PointLight(0xffffff, 1, 0, fade); l.userData = { tint, halo: halo * u }; l.castShadow = true; l.shadow.mapSize.set(size, size); l.shadow.camera.near = .12 * u; l.shadow.camera.far = 30 * u; l.shadow.normalBias = .012 * u; l.shadow.bias = -.002; l.power_ = (k = 1) => { l.intensity = Math.PI * power * k * Math.pow(full * u, fade); return l; }; return l.power_(); };
+/** What each colour of light means, the same in every film (rule 46, E3). fire, door and moon are as in ep06 to ep09. */
+export const TINT = { fire: '#f2b860', moon: '#d4464e', door: '#58d8bd', spirit: '#9fc0ee', sun: '#fbf8ee', dream: '#a67be6' };
+/** A small light of one meaning: a glowing ball that lights what is near it. Draw with { hue: .62, halo: 110 }. G.light is its lamp. */
+export const spark = (name, { r = .05, power = 1, full = .6, halo = .34, u = 1, size = 512 } = {}) => { const G = new THREE.Group(), c = new THREE.Color(TINT[name]), m = Math.max(c.r, c.g, c.b); ball(G, r * u, paint(TINT[name], { glow: 1, noline: 1 })).castShadow = false; G.light = glow({ power, full, fade: 2, tint: TINT[name], halo, u, size }); G.light.color.setRGB(c.r / m, c.g / m, c.b / m); G.add(G.light); return G; };
 /** A flame breathes, it does not blink: three slow waves, never more than a tenth. */
 export const flicker = (t, seed = 0) => 1 + .045 * Math.sin(t * 5.1 + seed) + .035 * Math.sin(t * 8.3 + seed * 2.1) + .02 * Math.sin(t * 13.7 + seed * .7);
 /** Brass hand lantern, 30 cm with its ring. Origin: where the ring hangs. lit 0..1. G.light is the lamp. */
