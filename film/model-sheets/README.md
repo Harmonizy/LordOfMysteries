@@ -85,4 +85,6 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Approved ("นาฬิกาผ่าน"):** the watch of Eli's wife, `wife-watch.jpg` (card 4 of Hazel's dark side), the one of ep04 made finer. `../lib/anime/wifewatch.js`: `wifeWatch()`, `watchChain()`, `inPalm(person, watch)` after the person is posed. `tick(s)` moves the red seconds hand; leave it alone and the watch has stopped. Nora's `open(k)` was turned a little so that her palm faces her; her card shows it as it was before.
 
-**Waiting:** the flask without a label and the flasks with one, `hazel-label.jpg` (card 5 of Hazel's dark side). `../lib/anime/label.js`: `labelled({ label })`, where `none` leaves only the mark of old glue, `blank` is paper, or a key of `WORDS`; `write(k)` writes it bit by bit. The flask is `medicine()` of `remedy.js`, which looks as before.
+**Approved ("ขวดผ่าน"):** the flask without a label and the flasks with one, `hazel-label.jpg` (card 5 of Hazel's dark side). `../lib/anime/label.js`: `labelled({ label })`, where `none` leaves only the mark of old glue, `blank` is paper, or a key of `WORDS`; `write(k)` writes it bit by bit. The flask is `medicine()` of `remedy.js`, which looks as before.
+
+**Waiting:** Eli's page of twelve recipes and the two letters, `hazel-record.jpg` (card 6 of Hazel's dark side). `../lib/anime/record.js`: `patientBook({ rows, told })`, `bookShut()`, `letter('nora' | 'hazel')`, `envelope(who, { back })`. In her shop: `R.ledger.clear(); R.ledger.add(patientBook())`.
