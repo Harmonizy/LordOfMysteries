@@ -30,4 +30,11 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - Heads threw no shadow in ep06 to ep09 (switched off in `cast.js`, so that hair would not shade the face). New films call `figure.headShadow()` once: the head shades walls and floors, never the face.
 - Draw again: `node render.cjs OUTDIR lantern`, and `lampmove:0` … `lampmove:59`.
 
-**Study only, nothing decided:** water. `water-study.jpg` adds one layer at a time (waves, mirror, rings and foam) to a flood and to puddles after rain; `water-study.mp4` (12 fps, 3 s) shows all layers moving. Code: `water.js`; no film may use it until the director takes it into `DIRECTOR.md`. Draw again: `node render.cjs OUTDIR water`, and `watermove:0` … `watermove:35`.
+**Study (led to rule 45):** water. `water-study.jpg` adds one layer at a time to a flood and to puddles after rain. Draw again: `node render.cjs OUTDIR water`.
+
+**Waiting for approval:** the water library (rule 45). No film may use it yet.
+
+- `water-move.mp4` (12 fps, 5 s): camera moving past puddles, a boy seen only in the mirror, wading in engraving and in manga.
+- Code: `../lib/anime/water.js`. `pool()` makes the water, `wet()` draws a scene with it (`only`: seen in the mirror alone). `u` is scene units per metre, for films.
+- In fog, draw with `warm: 1` (`look.js`): lamp light keeps its colour instead of turning yellow-green. Off by default, so ep06 to ep09 draw the same.
+- Draw again: `watermove:0` … `watermove:59`, or one panel with `watermove:30,1`.
