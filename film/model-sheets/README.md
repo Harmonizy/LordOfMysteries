@@ -6,7 +6,7 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - Models: `../lib/anime/lion.js`, `../lib/anime/smoke.js`, sculpted with `../lib/anime/sculpt.js` (distance fields, noise displacement, surface nets).
 - Draw them again: `node render.cjs OUTDIR compare design smoke`, and `motion:0` … `motion:59` for the 12 fps test.
 
-**Waiting for approval:** the terraced houses of Tingen (rule 42, P6). No film may use them yet.
+**Approved:** the terraced houses of Tingen (rule 42, P6; the director: "บ้านแถวผ่าน"). No film uses them yet. Still to be designed before a script may ask for them: the backs and the insides of the houses, and the houses in the paper and fog styles.
 
 - `terrace.jpg` (six houses), `terrace-steps.jpg` (mass, split, parts, wear), `terrace-outline.jpg` (silhouettes), `terrace-street.jpg` (day, night, manga, and a street grown from one number).
 - Rules: `../lib/anime/terrace.js`. `house(spec)` in metres, `street(n, seed)`, `road(len)`; the same spec always gives the same house. Important places still need a landmark feature of their own (P5).
