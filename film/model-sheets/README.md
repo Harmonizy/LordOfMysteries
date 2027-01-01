@@ -95,6 +95,8 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Approved:** the river harbour in the morning and the paddle steamer, `harbour.jpg` (card 9). `../lib/anime/harbour.js`: `harbour({ gone })`, `leaving(u)` (the steamer with its wake, 0 at the pier, 1 at the bend), `steamer({ turn, t })`, `town()`, `farBank()`; water is `pool(400, 160, RIVER)`. The steamer has the sizes of the [Kingswear Castle](https://paddlesteamers.org/psps-ships/kingswear-castle/technical/): 34.7 m long, 8.5 over the [paddle boxes](https://www.dartmouthrailriver.co.uk/paddle-steamer), wheels 3.0. White of the water must carry the water's mark (`froth`), or an ink line is drawn round it.
 
+**Waiting:** the reversed card, the end card and the paper theatre of Hazel's dark side, `dark-card.jpg` (card 10, drawn by `dark-card.sh SCRATCH_DIR`). Card and end card are pages (`dark-card.html`, `dark-end.html`); the film's pages start from them. `../lib/anime/darkpaper.js`: `darkPaper(studio, { hazel, eli, nora }, env)` gives the pieces, `set(g, piece, x, y, scale)` puts one down at its real size: `PEOPLE` (400 pixels a metre) or `THINGS` (2300). Never mix the two scales on one stage.
+
 ## Sizes (rule 15ค)
 
 Print them from the models with `WORKERS=1 node render.cjs OUTDIR measure`. 2D: 1 unit = 1 mm. 3D people: `PERSON` = .118 metres per unit, both in `../lib/draw2d/size.js`. Every film from ep11 on uses these. Up to ep10 the scale was .1384, taken from the height of the middle of the head by mistake, so people were 17% too large for the rooms and for what they held; the cards of ep11 drawn before card 8 (eli-shop, label, record) still show that in their room cells, the scenes must not.
