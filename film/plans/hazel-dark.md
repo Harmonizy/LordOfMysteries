@@ -43,7 +43,7 @@
 
 ## เกร็ด: ที่มา (เปิดอ่านหน้า AMA แล้ว ดู H1 H2 ใน `moon-powers.md`)
 
-- https://pmc.ncbi.nlm.nih.gov/articles/PMC4991917/
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC4991917/ (ยังไม่ได้อ่าน หน้าเว็บกันโปรแกรมไว้ จึงไม่ใช้เป็นที่มา)
 - https://code-medical-ethics.ama-assn.org/sites/amacoedb/files/2022-08/2.1.3%20Withholding%20information%20from%20patients%20--%20background%20reports.pdf
 
 ผลค้นหาบอกว่า ตำราของ Percival (1803) สนับสนุนการปิดข้อมูลเพื่อไม่ให้คนไข้ทุกข์ และจรรยาบรรณ AMA (1847) ยึดตามนั้น
