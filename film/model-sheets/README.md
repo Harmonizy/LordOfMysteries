@@ -91,7 +91,7 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Approved:** Joss and Gus helped behind their backs, `hazel-secret.jpg` (card 7 of Hazel's dark side), all in 2D. `../lib/draw2d/secretdose.js`: poses `jossHides(g, k)`, `jossHealed`, `gusTired`, `gusDrinks`, `gusLifts`; close-ups `secretDrop(g, k)`, `secretSalve(g, k)`; things `teacup`, `linen`, `salveJar`, `crate`.
 
-**Waiting:** Hazel scolds and hides the flask, writes a label, pours the flask away, runs, `hazel-acts.jpg` (card 8 of her dark side). 3D `../lib/anime/hazelacts.js`: `scold(z, flask)`, `writeLabel(z, flask, pen, { top, k })`, `pourOut(z, flask, { tip, top })`, `dipPen`, `inkwell`, `basin`. 2D `../lib/draw2d/hazelrun.js`: `runHazel(g, k)`, `runBehind`, `tooLate`, `watch2d`.
+**Approved:** Hazel scolds and hides the flask, writes a label, pours the flask away, runs, `hazel-acts.jpg` (card 8 of her dark side). 3D `../lib/anime/hazelacts.js`: `scold(z, flask)`, `writeLabel(z, flask, pen, { top, k })`, `pourOut(z, flask, { tip, top })`, `dipPen`, `inkwell`, `basin`. 2D `../lib/draw2d/hazelrun.js`: `runHazel(g, k)`, `runBehind`, `tooLate`, `watch2d`.
 
 ## Sizes (rule 15ค)
 
