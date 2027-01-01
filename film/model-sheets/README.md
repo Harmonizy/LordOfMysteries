@@ -45,10 +45,14 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - `lamp.js`: `glow({ tint, halo, fade })`. `fade: 2` keeps a small lamp's light close to it.
 - `cast.js`: the neck was always lit and shone in the dark; `headShadow()` now lets it go dark too.
 
-**Waiting for approval:** the colours of light and the small lights (rule 46). No film may use them yet.
+**Approved:** the colours of light and the small lights (rule 46; the director: "แสงผ่าน"). No film uses them yet.
 
 - `light-colours.jpg`: six colours, each with one meaning (`TINT` in `../lib/anime/lamp.js`), in three styles. fire, moon and door are as in ep06 to ep09; spirit, sun and dream are our own choice, not taken from the novel.
 - `glow-move.mp4` (12 fps, 5 s): a spirit passes the face, a lantern is lit, the street lights come on, fire gives way to the door.
 - Code: `spark(name)` in `lamp.js`. Draw again: `tints`, and `glowmove:0` … `glowmove:59`, or one panel with `glowmove:30,1`.
 
-**Study only, nothing decided:** small flying things (particles). `bits-study.jpg` adds one step at a time (loose random, a life, forces, placed for the picture) to embers, dust in lamp light, rain and spirit lights; `bits-study.mp4` (12 fps, 4 s) shows them moving. Code: `bits.js`; no film may use it until the director takes it into `DIRECTOR.md`. Draw again: `bits`, and `bitsmove:0` … `bitsmove:47`.
+**Study (led to rule 47):** small flying things (particles). `bits-study.jpg` adds one step at a time (loose random, a life, forces, placed for the picture) to embers, dust in lamp light, rain and spirit lights; `bits-study.mp4` (12 fps, 4 s) shows them moving. Draw again: `bits`.
+
+**Waiting for approval:** the particle library, `../lib/anime/bits.js` (rule 47): `embers`, `motes` (dust), `rain`, `gather` (spirit lights), and `keepClear` which thins them out in front of a face or a sign. `bits-move.mp4` (12 fps, 5 s) shows all four; `bits-study.jpg` and `bits-study.mp4` are the earlier study, before the fixes. Draw again: `bitsmove:0` … `bitsmove:59`.
+
+**Study only, nothing decided:** bloom and colour grading. `grade-study.jpg`: bloom on everything against bloom only from lamps (`only: 1`), then one main grade and three moods (gloom, solemn, dread) in three styles. Code: `grade.js` and the `grade` option in `look.js`, off by default. Draw again: `grade`.
