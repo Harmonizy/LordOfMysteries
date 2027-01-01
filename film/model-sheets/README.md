@@ -14,7 +14,7 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Study (led to rule 43):** physically based materials in our print styles. `pbr-study.jpg` (today's paint, plain PBR, PBR reduced to print tones) and `pbr-turn.jpg` (highlights while the camera moves). Code: `pbr.js`; films use the library below instead. Draw again: `node render.cjs OUTDIR pbr pbrturn`.
 
-**Waiting for approval:** the material library (rule 43, M6). No film may use it yet.
+**Approved:** the material library (rule 43, M6; the director: "คลังวัสดุผ่าน"). No film uses it yet. Every prop made of these materials still needs its own sheet (rule 40).
 
 - `stuff-sheet.jpg` (ten materials, six looks) and `stuff-turn.mp4` (camera swinging round, 12 fps, four seconds played twice).
 - Code: `../lib/anime/stuff.js`. `stuff('brass')` gives the material; `scene.environment = room(renderer, lights)` gives it the shot's own windows and lamps to reflect.
