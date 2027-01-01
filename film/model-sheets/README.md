@@ -89,4 +89,4 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Approved ("สมุดและจดหมายผ่าน"):** Eli's page of twelve recipes and the two letters, `hazel-record.jpg` (card 6 of Hazel's dark side). `../lib/anime/record.js`: `patientBook({ rows, told })`, `bookShut()`, `letter('nora' | 'hazel')`, `envelope(who, { back })`. In her shop: `R.ledger.clear(); R.ledger.add(patientBook())`.
 
-**Waiting:** Joss and Gus helped behind their backs, `hazel-secret.jpg` (card 7 of Hazel's dark side), all in 2D. `../lib/draw2d/secretdose.js`: poses `jossHides(g, k)`, `jossHealed`, `gusTired`, `gusDrinks`, `gusLifts`; close-ups `secretDrop(g, k)`, `secretSalve(g, k)`; things `teacup`, `linen`, `salveJar`, `crate`.
+**Approved:** Joss and Gus helped behind their backs, `hazel-secret.jpg` (card 7 of Hazel's dark side), all in 2D. `../lib/draw2d/secretdose.js`: poses `jossHides(g, k)`, `jossHealed`, `gusTired`, `gusDrinks`, `gusLifts`; close-ups `secretDrop(g, k)`, `secretSalve(g, k)`; things `teacup`, `linen`, `salveJar`, `crate`.
