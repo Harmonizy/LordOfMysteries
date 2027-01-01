@@ -11,3 +11,5 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - `terrace.jpg` (six houses), `terrace-steps.jpg` (mass, split, parts, wear), `terrace-outline.jpg` (silhouettes), `terrace-street.jpg` (day, night, manga, and a street grown from one number).
 - Rules: `../lib/anime/terrace.js`. `house(spec)` in metres, `street(n, seed)`, `road(len)`; the same spec always gives the same house. Important places still need a landmark feature of their own (P5).
 - Draw them again: `node render.cjs OUTDIR terrace steps outline street:day street:night street:manga street:seed`.
+
+**Study only, nothing decided:** physically based materials in our print styles. `pbr-study.jpg` (today's paint, plain PBR, PBR reduced to print tones) and `pbr-turn.jpg` (highlights while the camera moves). Code: `pbr.js`; no film may use it until the director takes it into `DIRECTOR.md`. Draw again: `node render.cjs OUTDIR pbr pbrturn`.
