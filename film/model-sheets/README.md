@@ -63,6 +63,6 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Approved ("ผ่านทั้งหมด"):** Pip ill in bed, `pip-ill.jpg` (card 3 of the Hazel film), and his room with the green paper, `pips-room.jpg` (cards 6 and 7). Code: `../lib/anime/pipsroom.js` (`pipsRoom({ torn, damp, night, hide, front })`, `tuckIn(pip, k, { turn, hand })`, `powder(t)`), and `bare()` and `pale()` on `person('pip')`, off by default. Under the lantern his blue cup prints grey: light it for the shots where its colour matters. `watch(hazel)`, `SEAT()` and `seatOn()` sit her on the chair; after `tuckIn` call `room.bed.hollow(parts(pip).head)` so the pillow gives under his head. Draw again: `pipill`, `room`. Clipping (rule 15ก): `../lib/anime/clash.js`; sheet `clash` tests every pose and prints what cuts what (only the vial necks on her belt may show), sheet `clashlook` shows close-ups.
 
-**Waiting for the director:** Hazel's moving poses in 2D, `hazel-move.jpg` (card 2 of the Hazel film). `dragChair`, `carryPip`, `tearPaper` in `../lib/draw2d/hazel.js`.
+**Approved ("ท่าเฮเซลผ่าน"):** Hazel's moving poses in 2D, `hazel-move.jpg` (card 2 of the Hazel film). `dragChair`, `carryPip`, `tearPaper` in `../lib/draw2d/hazel.js`.
 
 **Elbows (rule 15ข):** `node cast2d/elbows.cjs` checks everybody's standing pose in 2D, `node cast2d/motion.cjs OUTDIR` every drawing of Hazel's moving poses, and the `clash` sheet the 3D poses. In 2D give an arm `nat: 1`, not `down: 1`, which turns the elbow in towards the body.
