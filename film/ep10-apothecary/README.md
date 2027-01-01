@@ -19,7 +19,7 @@ Every line about the power points at a row of `../plans/moon-powers.md`, with it
 
 ## How the pictures are made
 
-Rules: `../DIRECTOR.md`. Everything on screen is in `models.json` and has an approved card in `../cards.json`. `kit.js` works in metres: the room (`../lib/anime/pipsroom.js`), the shop (`shop.js`), bottles and potions (`remedy.js`), the geranium (`potplant.js`), auras (`aura.js`). Hazel, Pip, Mrs Harrow, Dr Pierce, Hattie and Gus are 3D; dragging the chair, carrying Pip and tearing paper are 2D (`../lib/draw2d/hazelmove.js`). `FIT` in `kit.js` keeps arms clear of wider clothes: three moments of every shot were measured with `../lib/anime/clash.js`, and nothing passed through or bent the wrong way (rules 15ก, 15ข).
+Rules: `../DIRECTOR.md`. Everything on screen is in `models.json` and has an approved card in `../cards.json`. `kit.js` works in metres: the room (`../lib/anime/pipsroom.js`), the shop (`shop.js`), bottles and potions (`remedy.js`), the geranium (`potplant.js`), auras (`aura.js`). Hazel, Pip, Mrs Harrow, Dr Pierce, Hattie and Gus are 3D; dragging the chair, carrying Pip and tearing paper are 2D (`../lib/draw2d/hazel.js`). `FIT` in `kit.js` keeps arms clear of wider clothes: three moments of every shot were measured with `../lib/anime/clash.js`, and nothing passed through or bent the wrong way (rules 15ก, 15ข).
 
 ## Build
 

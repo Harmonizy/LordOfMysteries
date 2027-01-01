@@ -3,8 +3,9 @@ import json, math, subprocess, sys
 D, MIX, OUT = sys.argv[1:4]; S = json.load(open(D + '/plan.json')); FPS = 12; k = len(S) - 1; at = [math.ceil(s[1] * FPS - 1e-4) for s in S]
 BASE = "colorbalance=rs=.015:gs=-.006:bs=-.008:rh=.010:gm=-.008:bh=-.014,curves=all='0/0.018 0.25/0.24 0.75/0.768 1/0.972'"
 FADE = {'s01-hook': (.35, 0), 's05-card': (0, .12), 's09-aura': (.25, 0), 's12-room': (.3, 0), 's13-sight': (.25, 0), 's16-empty': (.2, 0), 's17-eli': (.2, 0), 's19-pierce': (.35, 0), 's21-wrong': (.3, 0), 's22-quiet': (.35, 0), 's24-dead': (.4, 0), 's25-twist': (.3, 0), 's29-harrow': (.25, 0), 's31-well': (.35, 0), 's32-sum': (.25, 0), 's33-bottles': (.25, 0), 's35-dark': (.4, .3), 's36-end': (.4, 1.3)}
-# the end card is printed in spot blue; her colour is green
-TINT = {'s36-end': ",format=gbrp,geq=r='r(X,Y)-0.34*max(0,b(X,Y)-r(X,Y))':g='g(X,Y)+0.10*max(0,b(X,Y)-r(X,Y))':b='b(X,Y)-0.72*max(0,b(X,Y)-r(X,Y))',format=yuv444p"}
+# the end card is printed in spot blue; her medicine is green
+D_ = "between(X,700,1200)*between(Y,300,640)*clip((b(X,Y)-r(X,Y)+34)/34,0,1)"  # the liquid only, soft at the edges
+TINT = {'s36-end': f",avgblur=sizeX=5:planes=6,format=gbrp,geq=r='r(X,Y)*(1-.42*{D_})':g='g(X,Y)*(1-.04*{D_})':b='b(X,Y)*(1-.42*{D_})',format=yuv444p"}
 cmd, fc = ['ffmpeg', '-v', 'error', '-y'], ''
 for i in range(k):
     n = S[i][0]; f = at[i + 1] - at[i]; a, b = FADE.get(n, (0, 0)); L = f / FPS; cmd += ['-i', f'{D}/{n}.mp4']
