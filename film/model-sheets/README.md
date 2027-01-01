@@ -66,3 +66,5 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 **Approved ("ท่าเฮเซลผ่าน"):** Hazel's moving poses in 2D, `hazel-move.jpg` (card 2 of the Hazel film). `dragChair`, `carryPip`, `tearPaper` in `../lib/draw2d/hazel.js`.
 
 **Elbows (rule 15ข):** `node cast2d/elbows.cjs` checks everybody's standing pose in 2D, `node cast2d/motion.cjs OUTDIR` every drawing of Hazel's moving poses, and the `clash` sheet the 3D poses. In 2D give an arm `nat: 1`, not `down: 1`, which turns the elbow in towards the body.
+
+**Waiting for the director:** Dr Pierce in 3D with his bag, `pierce-3d.jpg` (card 4 of the Hazel film). `person('pierce')` and `medbag()` in `../lib/anime/cast.js`; `G.carry()`, `G.carry(false)`, `G.think()`. Walking and sitting are not on the sheet.
