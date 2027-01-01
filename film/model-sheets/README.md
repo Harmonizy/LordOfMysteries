@@ -23,7 +23,7 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Study (led to rule 44):** shadow mapping in our print styles. `shadow-study.jpg`: size of the shadow frame, bias, edge, and lamps that throw shadows. Code: `shadow.js`; films use `lamp.js` below instead. Moving the middle of the shadow frame during a shot changes 0.10 to 0.20 % of the pixels per frame with nothing else moving (`shadowslide:0` … `:5`); snapping it to whole texels still left jumps, a frame locked for the whole shot has none. Draw again: `node render.cjs OUTDIR shadow`.
 
-**Waiting for approval:** the hand lantern and lamps that throw shadows (rule 44). No film may use them yet.
+**Approved:** the hand lantern and lamps that throw shadows (rule 44; the director: "ตะเกียงและเงาผ่าน"). No film uses them yet. Still to be tested before a script may ask for it: a figure carrying the lantern in the hand.
 
 - `lantern-sheet.jpg` (sides, out, looks, next to Finn) and `lamp-move.mp4` (12 fps, 5 s: swinging, breathing flame, the shadow that comes before the boy, the swing in manga).
 - Code: `../lib/anime/lamp.js`. `lantern()`, `glow()` for any other lamp, `flicker(t)`. Draw with `{ fit: 1, sunk: .1 }`; both default to what the old films used.
