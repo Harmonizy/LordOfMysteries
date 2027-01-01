@@ -37,4 +37,4 @@
 #ราชันเร้นลับ #LordOfMysteries #ผู้ฝึกหัด
 
 ---
-ยังไม่เผยแพร่
+เผยแพร่แล้ว (public) https://youtu.be/XGWwm3ytPVM

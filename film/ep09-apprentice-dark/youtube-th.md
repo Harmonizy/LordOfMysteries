@@ -23,7 +23,7 @@
 3:55 โอสถลำดับ 8 นักตุกติก
 4:07 ประตูบานเดียวที่เขาเปิดเองไม่ได้
 
-ผู้ฝึกหัด ด้านดี (ใส่ลิงก์หลังเผยแพร่ ep08)
+ผู้ฝึกหัด ด้านดี https://youtu.be/XGWwm3ytPVM
 สัตว์ประหลาด ด้านดี https://youtu.be/xWZ9Ea1bg1g
 สัตว์ประหลาด ด้านมืด https://youtu.be/sjLgQgdFn5U
 นักจารกรรม ด้านดี https://youtu.be/6dz5cBTjEn8
@@ -39,4 +39,4 @@
 #ราชันเร้นลับ #LordOfMysteries #ผู้ฝึกหัด
 
 ---
-ยังไม่เผยแพร่
+เผยแพร่แล้ว (public) https://youtu.be/Pz_s2eZg_oY
