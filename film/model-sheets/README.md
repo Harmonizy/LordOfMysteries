@@ -91,14 +91,15 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Approved:** Joss and Gus helped behind their backs, `hazel-secret.jpg` (card 7 of Hazel's dark side), all in 2D. `../lib/draw2d/secretdose.js`: poses `jossHides(g, k)`, `jossHealed`, `gusTired`, `gusDrinks`, `gusLifts`; close-ups `secretDrop(g, k)`, `secretSalve(g, k)`; things `teacup`, `linen`, `salveJar`, `crate`.
 
+**Waiting:** Hazel scolds and hides the flask, writes a label, pours the flask away, runs, `hazel-acts.jpg` (card 8 of her dark side). 3D `../lib/anime/hazelacts.js`: `scold(z, flask)`, `writeLabel(z, flask, pen, { top, k })`, `pourOut(z, flask, { tip, top })`, `dipPen`, `inkwell`, `basin`. 2D `../lib/draw2d/hazelrun.js`: `runHazel(g, k)`, `runBehind`, `tooLate`, `watch2d`.
+
 ## Sizes (rule 15ค)
 
-Print them from the models with `WORKERS=1 node render.cjs OUTDIR measure`. 2D: 1 unit = 1 mm, `../lib/draw2d/size.js`; a 2D person stands in a 3D room at `M_PER_UNIT` (the old `k / 118` made them 17% too tall).
+Print them from the models with `WORKERS=1 node render.cjs OUTDIR measure`. 2D: 1 unit = 1 mm. 3D people: `PERSON` = .118 metres per unit, both in `../lib/draw2d/size.js`. Every film from ep11 on uses these. Up to ep10 the scale was .1384, taken from the height of the middle of the head by mistake, so people were 17% too large for the rooms and for what they held; the cards of ep11 drawn before card 8 (eli-shop, label, record) still show that in their room cells, the scenes must not.
 
 | cm | |
 |---|---|
-| Hazel 177 with bun, Eli 184, Nora 181, Gus 202, Dr Pierce 211 with hat, Finn 160, Pip 124 | people |
-| flask 12 x 20 with cork, teacup 9, linen roll 6 x 7, salve jar 6, belt vial 5 x 7, crate 52 x 33 | right |
-| book open 36 x 25, letter 12.5 x 16, envelope 14 x 9, spoon 19, counter 92 high | right |
-| the wife's watch: 8 across | **to fix in card 8:** a pocket watch is about 5 |
-| the flask in Hazel's hand (`inHand`, u: 1) is 17% larger than the same flask on the table | **to fix in card 8:** scale it by UNIT / .1384 |
+| top of hair or hat: Hazel 182 (crown 168), Eli 176, Nora 174, Gus 196, Dr Pierce 199, Finn 164, Pip 131, Hattie 173, Elsie 125 | people |
+| flask 12 x 20 with cork, the same in the hand (`flaskIn`), teacup 9, linen roll 6 x 7, salve jar 6, belt vial 5 x 7, crate 52 x 33, basin 32 x 11, inkwell 5, pen 16 | things |
+| book open 36 x 25, letter 12.5 x 16, envelope 14 x 9, spoon 19, the wife's watch 5.4, counter 92 high | things |
+| `RM.chair(RM.SEAT(z, k))` follows the sitter: its seat is only about 28 high | low; fits her skirt and feet |
