@@ -80,3 +80,5 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 **Approved ("การ์ดลุงอีไลผ่าน"):** Eli the clockmaker in 3D, `eli-3d.jpg` (card 1 of Hazel's dark side). `person('eli')`: `rest()`, `mend(k)`, `give(k)`, `loupe(k)`, `pale(k)`. Missing: walking (2D) and lying down.
 
 **Approved ("ร้านลุงอีไลผ่าน"):** Eli's shop and twelve clocks, `eli-shop.jpg` (card 2 of Hazel's dark side). `../lib/anime/elishop.js` and `../lib/anime/clocks.js`. Every clock shows the same time; a clock whose `tick` is not called has stopped. The small round table is the one from Pip's approved room.
+
+**Waiting:** Nora, Eli's daughter, in 3D, `nora-3d.jpg` (card 3 of Hazel's dark side; the 2D sheet passed: "นอร่าผ่าน"). `person('nora')`: `carry()`, `rest()`, `open(k)`, `sit(false)`; `valise()`. She sits .02 m in front of the middle of a chair, not .15 like the others. Missing: walking (2D), hat off, manga, paper and fog looks. The watch in her hands is the next card.
