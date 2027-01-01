@@ -1,0 +1,60 @@
+# Model sheets
+
+What a new model looks like before it may be used in a film (`../DIRECTOR.md`, rule 40). **Approved:** the lion, dust and rising smoke (the director: "ผ่านทั้งสองแบบ"). No film uses them yet. Still to be designed before a script may ask for them: the lion running and leaping, and both models in the paper and fog styles.
+
+- `lion-compare.jpg`, `lion-sheet.jpg`, `smoke-compare.jpg`: the sheets. `old.js` holds the models of ep08 and ep09, only for comparing.
+- Models: `../lib/anime/lion.js`, `../lib/anime/smoke.js`, sculpted with `../lib/anime/sculpt.js` (distance fields, noise displacement, surface nets).
+- Draw them again: `node render.cjs OUTDIR compare design smoke`, and `motion:0` … `motion:59` for the 12 fps test.
+
+**Approved:** the terraced houses of Tingen (rule 42, P6; the director: "บ้านแถวผ่าน"). No film uses them yet. Still to be designed before a script may ask for them: the backs and the insides of the houses, and the houses in the paper and fog styles.
+
+- `terrace.jpg` (six houses), `terrace-steps.jpg` (mass, split, parts, wear), `terrace-outline.jpg` (silhouettes), `terrace-street.jpg` (day, night, manga, and a street grown from one number).
+- Rules: `../lib/anime/terrace.js`. `house(spec)` in metres, `street(n, seed)`, `road(len)`; the same spec always gives the same house. Important places still need a landmark feature of their own (P5).
+- Draw them again: `node render.cjs OUTDIR terrace steps outline street:day street:night street:manga street:seed`.
+
+**Study (led to rule 43):** physically based materials in our print styles. `pbr-study.jpg` (today's paint, plain PBR, PBR reduced to print tones) and `pbr-turn.jpg` (highlights while the camera moves). Code: `pbr.js`; films use the library below instead. Draw again: `node render.cjs OUTDIR pbr pbrturn`.
+
+**Approved:** the material library (rule 43, M6; the director: "คลังวัสดุผ่าน"). No film uses it yet. Every prop made of these materials still needs its own sheet (rule 40).
+
+- `stuff-sheet.jpg` (ten materials, six looks) and `stuff-turn.mp4` (camera swinging round, 12 fps, four seconds played twice).
+- Code: `../lib/anime/stuff.js`. `stuff('brass')` gives the material; `scene.environment = room(renderer, lights)` gives it the shot's own windows and lamps to reflect.
+- `pbr.js` and the `pbr-*` pictures are the earlier study, only for comparing. Still to be designed: wet stone and puddles, silk.
+- Draw again: `node render.cjs OUTDIR stuff`, and `stuffturn:0` … `stuffturn:47`.
+
+**Study (led to rule 44):** shadow mapping in our print styles. `shadow-study.jpg`: size of the shadow frame, bias, edge, and lamps that throw shadows. Code: `shadow.js`; films use `lamp.js` below instead. Moving the middle of the shadow frame during a shot changes 0.10 to 0.20 % of the pixels per frame with nothing else moving (`shadowslide:0` … `:5`); snapping it to whole texels still left jumps, a frame locked for the whole shot has none. Draw again: `node render.cjs OUTDIR shadow`.
+
+**Approved:** the hand lantern and lamps that throw shadows (rule 44; the director: "ตะเกียงและเงาผ่าน"). No film uses them yet. Still to be tested before a script may ask for it: a figure carrying the lantern in the hand.
+
+- `lantern-sheet.jpg` (sides, out, looks, next to Finn) and `lamp-move.mp4` (12 fps, 5 s: swinging, breathing flame, the shadow that comes before the boy, the swing in manga).
+- Code: `../lib/anime/lamp.js`. `lantern()`, `glow()` for any other lamp, `flicker(t)`. Draw with `{ fit: 1, sunk: .1 }`; both default to what the old films used.
+- Heads threw no shadow in ep06 to ep09 (switched off in `cast.js`, so that hair would not shade the face). New films call `figure.headShadow()` once: the head shades walls and floors, never the face.
+- Draw again: `node render.cjs OUTDIR lantern`, and `lampmove:0` … `lampmove:59`.
+
+**Study (led to rule 45):** water. `water-study.jpg` adds one layer at a time to a flood and to puddles after rain. Draw again: `node render.cjs OUTDIR water`.
+
+**Approved:** the water library (rule 45; the director: "น้ำผ่าน"). No film uses it yet.
+
+- `water-move.mp4` (12 fps, 5 s): camera moving past puddles, a boy seen only in the mirror, wading in engraving and in manga.
+- Code: `../lib/anime/water.js`. `pool()` makes the water, `wet()` draws a scene with it (`only`: seen in the mirror alone). `u` is scene units per metre, for films.
+- In fog, draw with `warm: 1` (`look.js`): lamp light keeps its colour instead of turning yellow-green. Off by default, so ep06 to ep09 draw the same.
+- Draw again: `watermove:0` … `watermove:59`, or one panel with `watermove:30,1`.
+
+**Study (led to rule 46):** things that glow (emissive). `emissive-study.jpg` adds one layer at a time: paint, glow, halo, light on what is around. Draw again: `node render.cjs OUTDIR emissive`.
+
+- `look.js`: `halo` (pixels, 0 = off) spreads light around glowing things and point lights in every style; `hue: 1` lets a lamp colour what it lights. Both are off by default, so ep06 to ep09 draw the same.
+- `lamp.js`: `glow({ tint, halo, fade })`. `fade: 2` keeps a small lamp's light close to it.
+- `cast.js`: the neck was always lit and shone in the dark; `headShadow()` now lets it go dark too.
+
+**Approved:** the colours of light and the small lights (rule 46; the director: "แสงผ่าน"). No film uses them yet.
+
+- `light-colours.jpg`: six colours, each with one meaning (`TINT` in `../lib/anime/lamp.js`), in three styles. fire, moon and door are as in ep06 to ep09; spirit, sun and dream are our own choice, not taken from the novel.
+- `glow-move.mp4` (12 fps, 5 s): a spirit passes the face, a lantern is lit, the street lights come on, fire gives way to the door.
+- Code: `spark(name)` in `lamp.js`. Draw again: `tints`, and `glowmove:0` … `glowmove:59`, or one panel with `glowmove:30,1`.
+
+**Study (led to rule 47):** small flying things (particles). `bits-study.jpg` adds one step at a time (loose random, a life, forces, placed for the picture) to embers, dust in lamp light, rain and spirit lights; `bits-study.mp4` (12 fps, 4 s) shows them moving. Draw again: `bits`.
+
+**Approved:** the particle library, `../lib/anime/bits.js` (rule 47; the director: "อนุภาคผ่าน"). No film uses it yet: `embers`, `motes` (dust), `rain`, `gather` (spirit lights), and `keepClear` which thins them out in front of a face or a sign. `bits-move.mp4` (12 fps, 5 s) shows all four; `bits-study.jpg` and `bits-study.mp4` are the earlier study, before the fixes. Draw again: `bitsmove:0` … `bitsmove:59`.
+
+**Study (led to rule 48):** bloom and colour grading. `grade-study.jpg`: bloom on everything against bloom only from lamps (`only: 1`), then one main grade and three moods (gloom, solemn, dread) in three styles. Code: `../lib/anime/grade.js` and the `grade` option in `look.js`, off by default. Draw again: `grade`.
+
+**Approved:** the grade, `../lib/anime/grade.js` (rule 48; the director: "โทนสีผ่าน"). No film uses it yet: `GRADE` (base, gloom, solemn, dread), `mood(from, to, u)` for a change along with an event, and `hold: [figure]` in `draw()` so a person keeps their own colours. `grade-moods.jpg` is the study sheet after the fixes (`grade-study.jpg` is before); `grade-move.mp4` (12 fps, 5 s) shows windows going dark (gloom), a holy light (solemn), a cut (dread) and a lantern that sinks and comes back. Draw again: `grade`, and `grademove:0` … `grademove:59`.

@@ -1,0 +1,3 @@
+// Mira's face in the semi-real colour look: one set-up for the three places where it has to be read.
+import * as C from './cast.js'; import { colour, mats, SKIN, soft } from '../ep04-marauder/colour.js'; export { soft };
+export const portrait = (o, build) => colour({ duration: C.duration, bg: 0x151821, key: [0xf2d8b4, 2.3, -3, 2.6, 7], ...o }, async (S) => { const m = await C.fig('mira', { face: SKIN.mira, mat: mats(0xeccfb8, 0x4a3830), paint: (q, g) => (q > 150 && g > 150 ? [226, 214, 192] : q > g + 26 ? [120, 96, 60] : [44 + q * .22, 46 + g * .2, 56 + g * .22]) }); S.scene.add(m); return build(S, m); });

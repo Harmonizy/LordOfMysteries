@@ -1,0 +1,33 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>07 kinetic typography</title><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="lib/page.css"></head><body>
+<script type="module">
+import * as K from './lib/kit.js';
+const { W, H, TAU, mk, text, seg, ease, lerp, rng, noise, spring, clamp01, fool, FOOL, FOOL_ORDER, monster, tentacle, grain, blotch, run2d, quad, finish, fonts } = K;
+// Type only. Five beats, hard cuts, flat colour: the word itself gets stronger, then breaks.
+const F = 'Kanit', K9 = { weight: 900, align: 'center' };
+const Y = '#ffd400', R = '#ff2a1f', K0 = '#0b0b0b', P = '#fff';
+const big = (g, s, x, y, size, col, sx = 1, sy = 1, rot = 0) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(sx, sy); text(g, s, 0, size * .3, size, F, col, K9); g.restore(); };
+const devil = mk(1700, 700); let ready = 0;
+run2d((g, t) => {
+  if (!ready) { const d = devil.getContext('2d'); text(d, 'ปีศาจ', 850, 520, 480, F, '#fff', K9); ready = 1; }
+  if (t < .9) { // each repeat lands heavier than the last
+    g.fillStyle = Y; g.fillRect(0, 0, W, H); const n = Math.min(3, Math.floor((t + 1e-6) / .24)), k = ease.outExpo(clamp01((t - n * .24) / .2)), s = [1.1, 1.7, 2.5, 3.7][n];
+    if (n) { g.fillStyle = K0; g.fillRect(0, 0, W * [0, .08, .2, .56][n] * k, H); g.fillRect(W - W * [0, .08, .2, .56][n] * k, 0, W, H); }
+    big(g, 'ยิ่ง', 960, 560, 330, n === 3 ? Y : K0, s * lerp(n ? 1.35 : 1, 1, k), s * lerp(.8, 1, k) * .92);
+  } else if (t < 1.9) { // the word swells until it fills the frame
+    const u = t - .9, k = seg(u, 0, .85, ease.inOutExpo), s = lerp(.62, 1.52, k) + .05 * spring(u, .5); g.fillStyle = K0; g.fillRect(0, 0, W, H);
+    for (let i = 6; i > 0; i--) big(g, 'แข็งแกร่ง', 960 + i * 7 * k, 540 + i * 9 * k, 330, i === 1 ? '#8f7700' : '#4a3d00', s, s * lerp(1, 1.35, k)); big(g, 'แข็งแกร่ง', 960, 540, 330, Y, s, s * lerp(1, 1.35, k));
+  } else if (t < 2.75) { // closing in: concentric lines collapse toward the centre
+    const u = t - 1.9; g.fillStyle = P; g.fillRect(0, 0, W, H);
+    const p = ease.outExpo(clamp01(u / .75)); // rows close in on the red one
+    for (const side of [-1, 1]) for (let i = 0; i < 2; i++) for (let c = -2; c <= 2; c++) big(g, 'ยิ่งใกล้', 960 + c * 900 + side * (i ? -1 : 1) * (1 - p) * 700 + side * u * 60 * (i ? -1 : 1), 540 + side * (lerp(620, 290, p) + i * 215), 190, i ? '#d5d5d5' : K0);
+    big(g, 'ยิ่งใกล้', 960, 540, 230 + 60 * ease.outExpo(clamp01(u / .3)), R);
+  } else { // impact, then the word slices apart
+    const u = t - 2.75, hit = Math.exp(-u * 9), sh = hit * 34; g.fillStyle = R; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(noise(t * 40, 1) * sh, noise(t * 40, 2) * sh); const s = 1.12 + hit * .9 + u * .03, n = 9, open = seg(u, .55, .5, ease.outExpo), breathe = Math.sin(u * 5) * .12;
+    big(g, 'เป็น', 340, 175, 210, K0);
+    g.translate(960, 610); g.scale(s, s * 1.12); g.rotate(-.05);
+    for (let i = 0; i < n; i++) { const y = i * 700 / n, off = (i % 2 ? 1 : -1) * (9 + 26 * Math.abs(noise(i * 3.1, 4))) * open * (1 + breathe * (i % 3)); for (const [dx, op] of [[14, 1], [0, 0]]) { g.save(); g.beginPath(); g.rect(-1400, y - 350, 2800, 700 / n + .7); g.clip(); if (op) { g.filter = 'brightness(0)'; } g.drawImage(devil, -850 + off + dx, -350 + dx * .8); g.restore(); } }
+    g.restore(); if (u < .085) { g.fillStyle = u < .042 ? '#fff' : K0; g.globalAlpha = .85; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+  }
+});
+</script></body></html>

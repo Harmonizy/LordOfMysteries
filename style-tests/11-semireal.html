@@ -1,0 +1,21 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>11 semi-real anime portrait</title><link rel="stylesheet" href="lib/page.css">
+<script type="importmap">{"imports":{"three":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/build/three.module.min.js","three/addons/":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import { THREE, createStage, installTimeline, ease, seg, lerp, rng, noise, clamp01, keys, spring } from '/.claude/skills/cinematic-3d-video/templates/starter/lib/stage.js';
+import { gentleman, mesh, canvasTex, tube, outline, std, softDot, gear, soft, paintedFace } from './lib/man3d.js';
+const V = (...a) => new THREE.Vector3(...a), add = (p, g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+const shadow = (l, r = 6) => { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.normalBias = .03; l.shadow.bias = -.0004; if (l.shadow.camera.isOrthographicCamera) Object.assign(l.shadow.camera, { left: -r, right: r, top: r, bottom: -r, far: 60 }); return l; };
+const S = createStage({ background: 0x141226, envIntensity: .10, fov: 20, exposure: 1.05, bloom: { strength: .35, radius: .7, threshold: 1.0 } }), { scene, camera } = S, r = rng(4);
+const man = await gentleman({ face: {}, skin: soft(0xffffff, 'skin'), hair: soft(0x3a3140, 'cloth', { spec: .22 }), hat: soft(0x2c2c3c), band: soft(0xc22438), coat: soft(0x343650), lapel: soft(0x24253a), shirt: soft(0xf6f0ec), tie: soft(0xc22438) }); scene.add(man); outline(man, .006, 0x1a0c18);
+S.renderer.toneMapping = THREE.NoToneMapping; const dot = softDot('rgba(255,255,255,1)', .82), B = []; for (let i = 0; i < 34; i++) { const warm = r() < .75, s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: new THREE.Color(warm ? 0xffa044 : 0x9fb4d8).multiplyScalar(.25 + r() * .5), transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending })); const q = .5 + r() * 1.3; s.scale.set(q, q, 1); s.position.set((r() - .5) * 19, -2.6 + r() * 4.6, -14 - r() * 6); if (s.position.x > 1.8 && s.position.y > -.6) s.position.y -= 2.6; scene.add(s); B.push(s); }
+const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot('rgba(255,255,255,1)', .9), color: new THREE.Color(0xc01c30).multiplyScalar(1.5), transparent: true })); moon.scale.set(3.6, 3.6, 1); moon.position.set(5.6, 2.3, -19); scene.add(moon);
+const key = shadow(new THREE.DirectionalLight(0xffe0bd, 2.5), 4); key.position.set(-4.5, 3, 6); scene.add(key, new THREE.AmbientLight(0x8a86c8, .75)); const rim = new THREE.PointLight(0xff2440, 60, 0, 1.6); rim.position.set(4.6, 1.6, -1.2); scene.add(rim);
+const N = 420, seeds = Array.from({ length: N }, () => [(r() - .5) * 9, r() * 8, -4 + r() * 8, 7 + r() * 4]), rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 6), 3)); const rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xaab8d0, transparent: true, opacity: .26 })); rain.frustumCulled = false; scene.add(rain);
+installTimeline({ duration: 5, render: S.render, update(t) {
+  const p = rg.attributes.position; seeds.forEach(([x, y, z, v], i) => { const Y = 4 - ((y + t * v) % 8); p.setXYZ(i * 2, x, Y, z); p.setXYZ(i * 2 + 1, x - .02, Y + .28, z); }); p.needsUpdate = true;
+  const k = seg(t, 1.2, 1.5, ease.inOutCubic), bl = Math.max(...[.9, 1.25, 3.9].map((a) => 1 - Math.min(1, Math.abs(t - a) / .1)));
+  man.head.rotation.set(lerp(.20, .02, k), lerp(.62, .16, k), lerp(.05, -.02, k)); man.body.rotation.y = lerp(.35, .22, k); man.set({ blink: Math.max(bl, .32 * (1 - k)), gazeX: lerp(.12, -.14, k), gazeY: lerp(.18, 0, k) });
+  key.intensity = 2.5 * (1 + noise(t * 5, 3) * .07); rim.intensity = lerp(2, 7, seg(t, .4, 2.6));
+  const z = lerp(12.6, 9.6, ease.inOutSine(t / 5)); camera.position.set(.35 + noise(t * .5, 2) * .04, .05, z); camera.lookAt(.55, .16, 0); B.forEach((s, i) => { s.position.x += 0; s.material.opacity = .5 + .12 * noise(t * 2 + i * 7, 5); });
+} });
+</script></body></html>

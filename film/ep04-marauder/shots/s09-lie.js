@@ -1,0 +1,9 @@
+// "Sold it." The chain says otherwise
+import * as C from '../cast.js';
+const { THREE, engrave, M, add, box, cyl, lathe, ease, seg, lerp, rng, noise, clamp01, tube, canvasTex, V, RED, GLOW, bump, blinks, plaque, candle, table, room, at, duration, BLUE, BL, HOT, label, fig, broker, clockmaker, watch, chain, revolver, bullet, soli, tag, treasure, shop, rings, eyesInDark, handAt, spark } = C;
+const A = plaque('“ขายไปแล้ว”', 'left:9%;top:16vh;font:400 8vh/1.4 Chonburi;'), B = plaque('แล้วนี่โซ่อะไร?', 'left:8%;top:54vh;font:400 5.6vh/1.4 Chonburi;');
+await engrave({ duration, fov: 22, keyI: 2.7, key: [-6, 7, 9], amb: .32, sh: 12, etch: .5, revealFrom: .3 }, async ({ scene, camera }) => {
+  shop(scene, { z: -8, tags: false }); const b = await broker({ tooth: true }); scene.add(b); const ch = chain(scene, 26, 1.15), w = watch(); w.scale.setScalar(.60); scene.add(w); const gl = spark(scene, .5);
+  return (t) => { const d = seg(t, at(53.3), 1.1, ease.inOutCubic), tk = t > at(51.5) && t < at(53.2) ? .35 + .35 * Math.sin(t * 17) : 0; b.R.to(-3.0, -3.0, 1.6, [-1, -.8, -.2], { f: [-.5, .8, .3], p: [0, .4, 1] }); b.L.to(3.0, -3.0, 1.6, [1, -.8, -.2], { f: [.5, .8, .3], p: [0, .4, 1] }); b.head.rotation.set(-.05, .10 + .22 * Math.sin(t * 2.4) * (1 - d), .05 * Math.sin(t * 2)); b.set({ smile: 1.2, brow: -.8, gazeX: lerp(.05, -.24, seg(t, at(52.9), .3)), open: Math.max(0, tk), blink: blinks(t, 1.1, 2.6) });
+    const a = V(-.15, -3.75, 1.95), e = V(1.60, -2.60, 1.78), sw = .06 * Math.sin(t * 3); w.position.set(1.55, -3.42 + .02 * Math.sin(t * 2), 1.72); w.rotation.set(-.1, .15, -.12 + sw); ch.step(a, e, .12 + sw * .3); gl.position.set(1.75, -2.7, 2.6); gl.show(bump(t, at(54.4), .45) + bump(t, at(55.7), .4)); A.show(seg(t, at(52.2), .3) * (1 - seg(t, at(53.6), .3))); B.show(seg(t, at(55.0), .3)); camera.position.set(lerp(-.8, .1, d), lerp(-.2, -3.0, d), lerp(14.5, 9.2, d)); camera.lookAt(lerp(-.8, .1, d), lerp(-.7, -3.2, d), 0); };
+});

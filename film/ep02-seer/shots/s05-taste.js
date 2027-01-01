@@ -1,0 +1,11 @@
+// Zero out of ten
+import * as C from '../cast.js';
+const { THREE, engrave, M, BW, SUIT, add, box, cyl, lathe, ease, seg, lerp, rng, noise, clamp01, gentleman, tube, canvasTex, mesh, V, RED, FEET, GLOW, bump, blinks, plaque, person, constable, lantern, glove, cat, coin, cane, lamppost, cobbles, house, bell, tower, table, candle, bottle, room } = C, at = (f) => f - window.T0, duration = window.DURATION;
+const B = plaque('รสชาติ<br><span style="font:400 8.4vh/1.2 Chonburi">0 / 10</span>', 'right:11%;top:30vh;transform:rotate(-5deg);', true);
+await engrave({ duration, fov: 24, keyI: 2.7, key: [-6, 5, 8], amb: .30, sh: 8, etch: .5, revealFrom: .3 }, async ({ scene, camera }) => {
+  room(scene, -8); const m = await person('noah'); scene.add(m); const b = bottle(M(RED), .42); m.add(b); b.children[1].visible = false; m.R.to(-2.2, -5, .3); const burst = [...Array(24)].map((_, i) => { const a = i / 24 * 6.283, l = 1.6 + i % 2 * 1.4, o = box(scene, l, .11, .02, M(0x101010), Math.cos(a) * (3.6 + l / 2), Math.sin(a) * (3.0 + l / 2), -4.5); o.rotation.z = a; return o; });
+  return (t) => { const up = seg(t, .1, .7, ease.inOutCubic), dn = seg(t, 1.55, .5, ease.inOutCubic), k = up * (1 - dn); m.L.to(lerp(1.9, 1.86, k), lerp(-3.4, -.72, k), lerp(1.4, 1.85, k), [1, -.5, .1]); const h = m.L.hand.position; b.position.set(h.x - .1, h.y + .1, h.z + .15); b.rotation.set(lerp(.05, -.35, k), 0, lerp(.05, 1.45, k)); 
+    const g = seg(t, 2.1, .12), sh = g * (1 - seg(t, 3.0, .8)), ick = seg(t, at(37.4), .5), tw = .5 + .5 * Math.sin(t * 31); m.head.rotation.set(lerp(0, -.30, k) + .06 * sh * Math.sin(t * 40), .07 * sh * Math.sin(t * 47) - .12 * ick, .05 * ick * Math.sin(t * 2.2)); m.position.x = .05 * sh * Math.sin(t * 53);
+    m.set({ blink: Math.max(k > .5 ? .85 : 0, g && t < 2.5 ? -.35 : 0, .42 * ick + .16 * ick * tw, blinks(t, 4.9)), brow: lerp(.2, lerp(1, -1.1, ick), g), smile: -2.4 * ick, open: .9 * g * (1 - ick) + .0, tear: .8 * seg(t, at(38.6), 1.2) });
+    const by = seg(t, 2.1, .16, ease.outBack) * (1 - seg(t, 2.9, .3)); burst.forEach((o) => { o.visible = by > .02; o.scale.set(by, by, 1); }); B.show(seg(t, at(40.15), .4)); const z = seg(t, 2.05, .2, ease.outCubic); camera.position.set(.2, -.2, lerp(11.6, 9.2, z) - .10 * t); camera.lookAt(.35, -.55, 0); };
+});

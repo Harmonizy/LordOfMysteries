@@ -1,0 +1,20 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>The face in the mirror is someone else's</title><link rel="stylesheet" href="../style-tests/fonts/fonts.css"><link rel="stylesheet" href="../style-tests/lib/page.css">
+<script type="importmap">{"imports":{"three":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/build/three.module.min.js","three/addons/":"/.claude/skills/cinematic-3d-video/templates/starter/vendor/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import { THREE, engrave, M, SUIT, BW, add, box, cyl, lathe, caption, ease, seg, lerp, rng, noise, clamp01 } from './lib/engrave.js';
+import { gentleman, mesh, faceUV, canvasTex, gear, paintedFace } from '../style-tests/lib/man3d.js';
+await engrave({ duration: 8.4, fov: 26, keyI: 1.1, key: [-3, 3, 9], amb: .30, sh: 5, etch: .9, revealFrom: .25 }, async ({ scene, camera, sun, ambient }) => {
+  const wall = new THREE.Shape(); wall.moveTo(-9, -6); wall.lineTo(9, -6); wall.lineTo(9, 6); wall.lineTo(-9, 6); wall.closePath(); const o = new THREE.Path(); o.absellipse(0, 0, 1.6, 2.2, 0, 6.2832, true); wall.holes.push(o); add(scene, new THREE.ShapeGeometry(wall, 80), M(0x5c5c5c), 0, 0, -.05);
+  for (let i = 0; i < 22; i++) if (Math.abs(-9 + i * .86) > 2.1) box(scene, .04, 12, .03, M(0x3a3a3a), -9 + i * .86, 0, -.03);
+  const fr = add(scene, new THREE.TorusGeometry(1.7, .17, 22, 120), M(0xa8a8a8)); fr.scale.y = 1.35; const f2 = add(scene, new THREE.TorusGeometry(1.95, .06, 14, 120), M(0x6a6a6a), 0, 0, .02); f2.scale.y = 1.33;
+  for (let i = 0; i < 44; i++) { const a = i / 44 * 6.2832; add(scene, new THREE.SphereGeometry(i % 11 ? .062 : .16, 16, 12), M(0xc4c4c4), Math.cos(a) * 1.83, Math.sin(a) * 2.44, .1); }
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const c = add(scene, new THREE.TorusGeometry(.34 - i * .05, .055, 10, 40, 4.4), M(0x9a9a9a), s * (.28 + i * .42), 2.86 - i * i * .055, .08); c.rotation.z = s > 0 ? -1.2 : 1.2 + 3.14; c.scale.x = s; }
+  add(scene, new THREE.PlaneGeometry(12, 10), M(0x7c7c7c), 0, 0, -5.5);
+  for (const s of [-1, 1]) { cyl(scene, .15, .15, 1.0, M(0xe6e6e6), s * 3.1, -1.9, .5); cyl(scene, .46, .3, .12, M(0x777777), s * 3.1, -2.45, .5); cyl(scene, .09, .16, 1.6, M(0x777777), s * 3.1, -3.2, .5); }
+  const fl = [-1, 1].map((s) => { const f = add(scene, new THREE.SphereGeometry(.10, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }), s * 3.1, -1.18, .5); f.scale.y = 2.2; f.castShadow = false; return f; });
+  const man = await gentleman(SUIT(), { hat: false }); man.position.set(0, -.25, -1.9); man.scale.setScalar(.98); scene.add(man); sun.target.position.set(0, 0, -1);
+  return (t) => { const k = seg(t, 2.7, 1.3, ease.inOutSine), up = seg(t, 2.9, 1.1, ease.inOutCubic); sun.intensity = lerp(.35, 3.0, k) * (1 + .04 * noise(t * 6, 2)); ambient.intensity = lerp(.14, .36, k);
+    man.head.rotation.set(lerp(.42, -.02, up), lerp(.5, .03, up) + .02 * Math.sin(t), 0); const w = seg(t, 3.9, .35), bl = Math.max(0, 1 - Math.abs(t - 3.75) / .12, 1 - Math.abs(t - 6.4) / .1); man.set({ blink: bl > 0 ? bl : lerp(.35, -.30, w) + (t < 3 ? .3 : 0), brow: .75 * w, open: .42 * seg(t, 4.1, .4), gazeX: .06 * noise(t * 5, 7) * w });
+    fl.forEach((f, i) => { f.scale.set(1 + .1 * noise(t * 7, i), 2.2 + .5 * noise(t * 8, i + 4), 1); }); const z = lerp(11.6, 7.4, ease.inOutSine(clamp01(t / 7.6))); camera.position.set(lerp(.9, .0, k), lerp(-.3, .1, k), z); camera.lookAt(0, .08, 0); };
+});
+</script></body></html>

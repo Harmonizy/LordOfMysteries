@@ -1,0 +1,8 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>The next city</title><link rel="stylesheet" href="../style-tests/fonts/fonts.css"><link rel="stylesheet" href="../style-tests/lib/page.css"></head><body>
+<script type="module">
+import * as K from '../style-tests/lib/kit.js';
+import * as P from './lib/press.js';
+const { W, H, TAU, mk, text, seg, ease, lerp, rng, noise, spring, clamp01, fool, FOOL, monster, tentacle, grain, blotch, run2d, quad, finish, fonts } = K, { INK, PAPER, CRIMSON, BRASS } = P;
+const L = {}; let ok = 0; function init() { L.bg = P.news(1920, 1080, 12, '', 0, 6); L.front = P.piece(P.news(1360, 1040, 15, 'แบ็กลันด์', 170, 4, P.halftone(1100, 480, P.stranger(false, true), 6.6)), 71, 12); L.a = P.piece(P.news(420, 520, 22, 'คนหาย', 74, 2), 75, 10); L.b = P.piece(P.news(400, 460, 27, 'ไม่มีผู้ใดจำหน้าได้', 40, 2), 79, 10); ok = 1; }
+run2d((g, t) => { if (!ok) init(); g.fillStyle = '#b8a47c'; g.fillRect(0, 0, W, H); g.save(); const z = 1.0 + t * .022; g.translate(W / 2, H / 2 - 40); g.scale(z, z); g.translate(-W / 2, -H / 2 + 40); g.globalAlpha = .5; g.drawImage(L.bg, 0, 0); g.globalAlpha = 1; const D = P.desk(g, t); D.put(L.a, 210, 700, -.09, .1, 5); D.put(L.b, 1720, 420, .08, .5, 8); D.put(L.front, 960, 590, -.015, 0, 2); g.restore(); D.finish(); }, { hold: 12 }).then(() => { window.__duration = 3.5; });
+</script></body></html>

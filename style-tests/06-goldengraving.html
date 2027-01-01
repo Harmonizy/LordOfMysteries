@@ -1,0 +1,46 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>06 gold engraving</title><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="lib/page.css"></head><body>
+<script type="module">
+import * as K from './lib/kit.js';
+const { W, H, TAU, mk, text, seg, ease, lerp, rng, noise, spring, clamp01, fool, FOOL, FOOL_ORDER, monster, tentacle, grain, blotch, run2d, quad, finish, fonts } = K;
+// Engraved tarot card, gold on midnight. Card art is painted as grey tone once; the shader turns tone into engraved lines.
+const CW = 760, CH = 1280, card = mk(CW, CH), a = card.getContext('2d'), c = mk(W, H), g = c.getContext('2d');
+const css = document.createElement('div'); css.className = 'cap'; css.style.cssText = 'left:6vw;top:33vh;color:#f3d68b;font:400 10vh/1.4 Chonburi'; css.innerHTML = '<span id="a" style="display:inline-block">ยิ่งแข็งแกร่ง</span><br><span id="b" style="display:inline-block;color:#fff3cf">ยิ่งใกล้เป็นปีศาจ</span>'; document.body.append(css);
+await fonts(); const A = document.getElementById('a').style, B = document.getElementById('b').style;
+const half = (up) => { // one end of the double-ended card; origin at the card centre, drawing upwards
+  a.save(); a.beginPath(); a.rect(-CW / 2 + 46, -CH / 2 + 46, CW - 92, CH / 2 - 46); a.clip();
+  const G = a.createLinearGradient(0, -600, 0, 0); G.addColorStop(0, up ? '#8a8a8a' : '#1c1c1c'); G.addColorStop(1, up ? '#303030' : '#5a5a5a'); a.fillStyle = G; a.fillRect(-400, -640, 800, 640);
+  a.save(); a.translate(0, -400); for (let i = 0; i < 32; i++) { a.rotate(TAU / 32); a.fillStyle = up ? '#e8e8e8' : (i % 2 ? '#787878' : '#0c0c0c'); a.beginPath(); a.moveTo(-7, -200); a.lineTo(0, i % 2 ? -300 : -420); a.lineTo(7, -200); a.fill(); } a.fillStyle = up ? '#fff' : '#0a0a0a'; a.beginPath(); a.arc(0, 0, 186, 0, TAU); a.fill(); a.lineWidth = 7; a.strokeStyle = '#fff'; a.stroke(); a.restore();
+  a.save(); a.translate(0, -14); a.scale(.98, .98);
+  if (up) { const s = (x0, x1, p, q) => { const L = a.createLinearGradient(x0, 0, x1, 0); L.addColorStop(0, p); L.addColorStop(1, q); return L; }; fool(a, { body: s(-220, 220, '#777', '#161616'), shirt: '#f2f2f2', tie: '#444', lapelL: '#5a5a5a', lapelR: '#222', collar: '#2c2c2c', head: s(-60, 60, '#fff', '#8a8a8a'), crown: s(-90, 90, '#6a6a6a', '#101010'), band: '#e8e8e8', brim: s(-140, 140, '#888', '#222') }, { color: '#000', w: 5 }); }
+  else { a.lineWidth = 5; a.strokeStyle = '#000'; const r = rng(3); for (let i = 0; i < 14; i++) { const q = i % 2 ? 1 : -1, L = a.createLinearGradient(-300, -500, 300, 0); L.addColorStop(0, '#d8d8d8'); L.addColorStop(1, '#4a4a4a'); a.fillStyle = L; tentacle(a, q * (30 + r() * 150), -30 - r() * 230, -Math.PI / 2 + q * (.25 + r() * 1.1), 330 + r() * 200, 80, i * 1.7, q * (1 + r() * 1.5)); a.stroke(); } fool(a, { all: '#8f8f8f', body: '#6e6e6e', shirt: '#333', tie: '#ddd', head: '#101010', brim: '#c4c4c4', band: '#222' }, { color: '#000', w: 5 }); a.fillStyle = '#fff'; for (const [x, y, z] of [[-26, -372, 15], [26, -372, 15], [0, -340, 20], [-20, -306, 11], [22, -308, 11]]) { a.beginPath(); a.ellipse(x, y, z, z * .62, 0, 0, TAU); a.fill(); } a.fillStyle = '#000'; for (const [x, y, z] of [[-26, -372, 5], [26, -372, 5], [0, -340, 7], [-20, -306, 4], [22, -308, 4]]) { a.beginPath(); a.arc(x, y, z, 0, TAU); a.fill(); } }
+  a.restore(); a.restore(); };
+a.fillStyle = '#101010'; a.fillRect(0, 0, CW, CH); a.translate(CW / 2, CH / 2); half(true); a.save(); a.rotate(Math.PI); half(false); a.restore();
+a.fillStyle = '#fff'; a.fillRect(-CW / 2 + 40, -5, CW - 80, 10); a.lineWidth = 9; a.strokeStyle = '#fff'; a.strokeRect(-CW / 2 + 16, -CH / 2 + 16, CW - 32, CH - 32); a.lineWidth = 4; a.strokeRect(-CW / 2 + 40, -CH / 2 + 40, CW - 80, CH - 80);
+for (const x of [-1, 1]) for (const y of [-1, 1]) { a.save(); a.translate(x * (CW / 2 - 40), y * (CH / 2 - 40)); a.fillStyle = '#101010'; a.beginPath(); a.arc(0, 0, 58, 0, TAU); a.fill(); a.lineWidth = 5; a.stroke(); a.fillStyle = '#fff'; for (let i = 0; i < 8; i++) { a.rotate(TAU / 8); a.beginPath(); a.moveTo(-8, 0); a.lineTo(0, -46); a.lineTo(8, 0); a.fill(); } a.restore(); }
+const draw = quad(`
+void main(){
+  vec2 p=v*vec2(1920.,1080.);vec3 T0=texture2D(T,v).rgb;float s=T0.r,m=T0.g>.5?1.:0.;m=T0.b;
+  float w=(fbm(p*.02)-.5)*7.;
+  float d1=abs(fract((p.x*.55+p.y+w)/8.)-.5)*2., d2=abs(fract((p.x*.75-p.y+w)/8.)-.5)*2.;
+  float thr=s*1.12-.04;float e=.13;
+  float k=smoothstep(d1-e,d1+e,thr*1.05);k*=mix(smoothstep(d2-e,d2+e,thr*2.3+.12),1.,smoothstep(.45,.6,s));
+  k=mix(k,1.,smoothstep(.93,.99,s));k*=smoothstep(.03,.10,s);
+  // background: rays engraved behind the card, very low key
+  vec2 q=p-vec2(1330.,540.);float an=atan(q.y,q.x)+t*.05,r=length(q);float ray=abs(fract(an*22./3.14159)-.5)*2.;
+  float bg=smoothstep(.10,.0,ray-.10)*smoothstep(420.,760.,r)*.33*(.6+.4*sin(r*.08-t*3.));
+  float sheen=.62+.55*exp(-pow((p.x*.8+p.y*.5-mix(300.,2300.,fract(t*.36+.12)))/190.,2.));
+  vec3 gold=mix(vec3(.62,.40,.15),vec3(1.,.86,.52),clamp(sheen,0.,1.))*(.88+.2*fbm(p*.05));
+  vec3 ink=vec3(.035,.045,.11)*(1.+.25*fbm(p*.4));
+  vec3 bgc=ink*.75*(1.2-.45*length(v-.5))+gold*bg*.6;
+  gl_FragColor=vec4(mix(bgc,mix(ink*1.5,gold*1.08,k),m),1.);
+}`, c);
+finish((t) => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  const f = seg(t, 1.35, .75, ease.inOutBack), z = lerp(.74, .80, t / 5) - .05 * Math.sin(Math.PI * clamp01(f)), rot = lerp(-.07, .05, t / 5) + f * Math.PI;
+  g.translate(1330, 540); g.rotate(rot); g.scale(z, z); g.drawImage(card, -CW / 2, -CH / 2);
+  // blue channel carries the card mask, red the tone
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = '#f00'; g.fillRect(-CW / 2, -CH / 2, CW, CH); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#00f'; g.fillRect(-CW / 2, -CH / 2, CW, CH); g.globalCompositeOperation = 'source-over';
+  draw(t);
+  const p = seg(t, .15, .5, ease.outCubic), q = seg(t, 1.75, .5, ease.outCubic); A.clipPath = `inset(${105 - p * 145}% -5% -40% -5%)`; A.transform = `translateY(${(1 - p) * 30}%)`; B.clipPath = `inset(${105 - q * 145}% -5% -40% -5%)`; B.transform = `translateY(${(1 - q) * 30}%)`;
+});
+</script></body></html>
