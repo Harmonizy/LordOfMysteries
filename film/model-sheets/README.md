@@ -76,3 +76,7 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 **Approved ("ต้นไม้ผ่าน"):** the geranium by Pip's bed, alive and dead, `hazel-plant.jpg` (card 9 of the Hazel film). `../lib/anime/potplant.js`: `geranium({ die })` is one continuous death from 0 to 1; `carryPot()` is a new pose of Hazel. By the bed use `POT`, `area: TABLE` and `spread: .12`. The label "ห้ามตาย" is made up.
 
 **Approved ("ทำเลย"):** Spirit Vision and the two Moon tarot pictures (`hazel-sight.jpg`, `hazel-sight.mp4`). `lib/anime/aura.js`: `auras(studio.r).draw(scene, cam, [{ who, h, skip }], t, on)` after `studio.draw`, and `sight(k)` for the look of the world; put the heads or people in `hold`, never a box that reaches the wall. `lib/tarot-moon.js`: `apothecary`, `tamer`. Missing: engraved, manga and paper looks of the light.
+
+**Approved ("การ์ดลุงอีไลผ่าน"):** Eli the clockmaker in 3D, `eli-3d.jpg` (card 1 of Hazel's dark side). `person('eli')`: `rest()`, `mend(k)`, `give(k)`, `loupe(k)`, `pale(k)`. Missing: walking (2D) and lying down.
+
+**Waiting:** Eli's shop and twelve clocks, `eli-shop.jpg` (card 2 of Hazel's dark side). `../lib/anime/elishop.js` and `../lib/anime/clocks.js`. Every clock shows the same time; a clock whose `tick` is not called has stopped. The small round table is the one from Pip's approved room.
