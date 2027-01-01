@@ -1,0 +1,307 @@
+{
+ "shots": {
+  "s01-bottle": [
+   "hazelshop@inside",
+   "hazelshop@bottles",
+   "label@none",
+   "grade"
+  ],
+  "s02-eat": [
+   "hazel3d@stand",
+   "hazelshop@inside",
+   "label@hazel holds",
+   "folk@2d",
+   "grade"
+  ],
+  "s03-gus": [
+   "gus@2d",
+   "secretdose@gus tired",
+   "secretdose@hazel drops",
+   "secretdose@teacup",
+   "secretdose@crate",
+   "harbour@gone",
+   "terrace",
+   "water"
+  ],
+  "s04-joss": [
+   "joss@2d",
+   "secretdose@joss hides",
+   "secretdose@hazel salves",
+   "secretdose@linen",
+   "secretdose@jar",
+   "hazelshop@inside"
+  ],
+  "s05-right": [
+   "hazel3d@stand",
+   "secretdose@gus lifts",
+   "secretdose@joss healed",
+   "secretdose@crate",
+   "label@hazel holds",
+   "hazelshop@inside",
+   "harbour@gone",
+   "terrace",
+   "water"
+  ],
+  "s06-card": [
+   "tarot",
+   "moontarot@apothecary",
+   "darkcard@reversed"
+  ],
+  "s07-front": [
+   "elishop@front",
+   "terrace"
+  ],
+  "s08-ill": [
+   "elishop@inside",
+   "elishop@armchair",
+   "elishop@rug",
+   "eli3d@weak",
+   "hazel3d@sit",
+   "elishop@hearth",
+   "grade"
+  ],
+  "s09-story": [
+   "elishop@inside",
+   "eli3d@give",
+   "wifewatch@eli gives",
+   "wifewatch@shut",
+   "hazel3d@stand"
+  ],
+  "s10-light": [
+   "elishop@inside",
+   "eli3d@give",
+   "wifewatch@eli gives",
+   "sight@ill"
+  ],
+  "s11-watch": [
+   "elishop@inside",
+   "wifewatch@dial",
+   "wifewatch@chain"
+  ],
+  "s12-ask": [
+   "elishop@inside",
+   "elishop@armchair",
+   "elishop@rug",
+   "eli3d@weak",
+   "hazel3d@sit",
+   "sight@ill",
+   "grade"
+  ],
+  "s13-rule": [
+   "elishop@inside",
+   "hazel3d@stand",
+   "hazelacts@scold"
+  ],
+  "s14-rant": [
+   "elishop@inside",
+   "hazelacts@scold",
+   "label@none"
+  ],
+  "s15-relief": [
+   "elishop@inside",
+   "elishop@armchair",
+   "elishop@rug",
+   "eli3d@weak",
+   "hazelacts@true face",
+   "grade"
+  ],
+  "s16-book": [
+   "hazelshop@inside",
+   "record@open",
+   "record@writing",
+   "label@none",
+   "hazel3d@stand",
+   "grade"
+  ],
+  "s17-works": [
+   "elishop@inside",
+   "elishop@bench",
+   "eli3d@stand",
+   "eli3d@mend"
+  ],
+  "s18-thursdays": [
+   "elishop@inside",
+   "elishop@bench",
+   "eli3d@mend",
+   "sight@ill",
+   "sight@grave"
+  ],
+  "s19-letter": [
+   "elishop@inside",
+   "eli3d@give",
+   "record@eli holds letter",
+   "record@letter nora",
+   "hazel3d@stand"
+  ],
+  "s20-choice": [
+   "elishop@inside",
+   "hazel3d@stand",
+   "label@none",
+   "grade"
+  ],
+  "s21-history": [
+   "props@2d"
+  ],
+  "s22-tick": [
+   "hazelshop@inside",
+   "hazelshop@night",
+   "record@open",
+   "hazel3d@stand",
+   "lantern@stand"
+  ],
+  "s23-warn": [
+   "hazel3d@stand",
+   "clocks@vienna",
+   "clocks@school",
+   "clocks@plate",
+   "clocks@sun",
+   "clocks@octagon",
+   "clocks@house",
+   "clocks@mantel",
+   "clocks@dome",
+   "clocks@arch",
+   "clocks@drum",
+   "grade"
+  ],
+  "s24-pierce": [
+   "hazelshop@inside",
+   "pierce3d@think",
+   "record@pierce reads",
+   "record@open",
+   "grade"
+  ],
+  "s25-nowords": [
+   "hazel3d@stand",
+   "hazelshop@inside"
+  ],
+  "s26-friday": [
+   "elishop@night",
+   "lantern@stand",
+   "elishop@armchair",
+   "elishop@rug",
+   "eli3d@weak",
+   "hazel3d@stand",
+   "hazel3d@sit"
+  ],
+  "s27-knew": [
+   "elishop@night",
+   "lantern@stand",
+   "elishop@armchair",
+   "elishop@rug",
+   "eli3d@weak"
+  ],
+  "s28-listen": [
+   "elishop@night",
+   "lantern@stand",
+   "elishop@armchair",
+   "elishop@rug",
+   "eli3d@weak",
+   "hazel3d@sit",
+   "wifewatch@dial",
+   "wifewatch@chain",
+   "grade"
+  ],
+  "s29-run": [
+   "hazelacts@run",
+   "hazelacts@watch hanging",
+   "terrace"
+  ],
+  "s30-pier": [
+   "hazelacts@run behind",
+   "harbour@leaving",
+   "harbour@gone",
+   "harbour@steamer stern",
+   "water"
+  ],
+  "s31-late": [
+   "hazelacts@too late",
+   "harbour@leaving",
+   "harbour@gone",
+   "harbour@gloom",
+   "water",
+   "grade"
+  ],
+  "s32-pour": [
+   "hazelshop@inside",
+   "hazelacts@pour",
+   "hazelacts@basin",
+   "hazelacts@write",
+   "hazelacts@pen",
+   "hazelacts@inkwell",
+   "label@writing",
+   "label@eli"
+  ],
+  "s33-chair": [
+   "elishop@night",
+   "lantern@stand",
+   "elishop@armchair",
+   "elishop@rug",
+   "eli3d@weak",
+   "hazel3d@sit",
+   "wifewatch@dial",
+   "grade"
+  ],
+  "s34-stop": [
+   "elishop@night",
+   "lantern@stand",
+   "elishop@armchair",
+   "elishop@rug",
+   "eli3d@weak",
+   "hazel3d@sit",
+   "wifewatch@dial",
+   "sight@grave",
+   "grade"
+  ],
+  "s35-nora": [
+   "elishop@inside",
+   "elishop@armchair",
+   "nora3d@rest",
+   "nora3d@open",
+   "wifewatch@nora opens",
+   "wifewatch@open",
+   "record@letter hazel"
+  ],
+  "s36-sum": [
+   "darkcard@hazel",
+   "darkcard@eli",
+   "darkcard@ill",
+   "darkcard@none",
+   "darkcard@told",
+   "darkcard@book"
+  ],
+  "s37-bottles": [
+   "hazelshop@inside",
+   "remedy@potion lit",
+   "beastpotion@veiled",
+   "beastpotion@lifting",
+   "beastpotion@open",
+   "beastpotion@mosquitoes"
+  ],
+  "s38-card8": [
+   "tarot",
+   "moontarot@tamer"
+  ],
+  "s39-labels": [
+   "hazelshop@inside",
+   "hazelshop@night",
+   "label@eli",
+   "label@blood",
+   "label@strong",
+   "label@cough",
+   "hazelacts@write",
+   "hazelacts@pen",
+   "hazelacts@inkwell",
+   "lantern@stand"
+  ],
+  "s40-end": [
+   "darkcard@end"
+  ]
+ },
+ "built": {
+  "kit.js": [
+   "hazel3d",
+   "folk",
+   "hazelacts"
+  ]
+ }
+}

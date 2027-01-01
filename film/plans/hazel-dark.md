@@ -41,7 +41,7 @@
 - นาฬิกาภรรยาของอีไล รูปในฝา และคำว่า "อย่าลืมกินข้าว" มาจาก ep04 ในคลิปนั้นไม่ได้พูดถึงลูกสาว จึงไม่ขัดกัน
 - เก้าอี้ พฤหัส และสมุด มาจาก ep10
 
-## เกร็ด: ที่มา (ยังไม่ได้เปิดอ่านเต็มหน้า ต้องเปิดก่อนเขียนบท)
+## เกร็ด: ที่มา (เปิดอ่านหน้า AMA แล้ว ดู H1 H2 ใน `moon-powers.md`)
 
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC4991917/
 - https://code-medical-ethics.ama-assn.org/sites/amacoedb/files/2022-08/2.1.3%20Withholding%20information%20from%20patients%20--%20background%20reports.pdf

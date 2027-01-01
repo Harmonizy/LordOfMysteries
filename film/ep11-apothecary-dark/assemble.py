@@ -1,0 +1,13 @@
+"""Grade the shots into one palette and lay the mix under them, 12 pictures a second throughout. assemble.py SHOTS_DIR MIX.wav OUT.mp4 (needs plan.json: node render.cjs plan > SHOTS_DIR/plan.json, and the three pages/ rendered into SHOTS_DIR by pages.sh)"""
+import json, math, subprocess, sys
+D, MIX, OUT = sys.argv[1:4]; S = json.load(open(D + '/plan.json')); FPS = 12; k = len(S) - 1; at = [math.ceil(s[1] * FPS - 1e-4) for s in S]
+BASE = "colorbalance=rs=.015:gs=-.006:bs=-.008:rh=.010:gm=-.008:bh=-.014,curves=all='0/0.018 0.25/0.24 0.75/0.768 1/0.972'"
+FADE = {'s01-bottle': (.35, 0), 's06-card': (0, .12), 's07-front': (.3, 0), 's16-book': (.25, 0), 's19-letter': (.25, 0), 's21-history': (.25, .15), 's22-tick': (.4, 0), 's24-pierce': (.3, 0), 's26-friday': (.35, 0), 's29-run': (.1, 0), 's32-pour': (.35, 0), 's33-chair': (.3, 0), 's34-stop': (.15, .5), 's35-nora': (.4, .2), 's36-sum': (.25, 0), 's37-bottles': (.25, 0), 's39-labels': (.3, .5), 's40-end': (.4, 1.3)}
+TINT = {}
+cmd, fc = ['ffmpeg', '-v', 'error', '-y'], ''
+for i in range(k):
+    n = S[i][0]; f = at[i + 1] - at[i]; a, b = FADE.get(n, (0, 0)); L = f / FPS; cmd += ['-i', f'{D}/{n}.mp4']
+    fc += f'[{i}:v]trim=end_frame={f},setpts=PTS-STARTPTS,format=yuv444p' + TINT.get(n, '') + f',{BASE}' + (f',fade=t=in:d={a}:color=0x0e0b09' if a else '') + (f',fade=t=out:st={L - b}:d={b}:color=0x0e0b09' if b else '') + f'[v{i}];'
+fc += ''.join(f'[v{i}]' for i in range(k)) + f'concat=n={k}:v=1,format=yuv420p[v]'
+cmd += ['-i', MIX, '-filter_complex', fc, '-map', '[v]', '-map', f'{k}:a', '-r', '12', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-tune', 'animation', '-g', '24', '-maxrate', '8M', '-bufsize', '16M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '320k', '-cutoff', '18000', '-movflags', '+faststart', '-shortest', OUT]
+sys.exit(subprocess.run(cmd).returncode)
