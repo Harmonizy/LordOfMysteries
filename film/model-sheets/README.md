@@ -21,4 +21,11 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - `pbr.js` and the `pbr-*` pictures are the earlier study, only for comparing. Still to be designed: wet stone and puddles, silk.
 - Draw again: `node render.cjs OUTDIR stuff`, and `stuffturn:0` … `stuffturn:47`.
 
-**Study only, nothing decided:** shadow mapping in our print styles. `shadow-study.jpg`: size of the shadow frame, bias, edge, and lamps that throw shadows. Code: `shadow.js`; no film may use it until the director takes it into `DIRECTOR.md`. Moving the middle of the shadow frame during a shot changes 0.10 to 0.20 % of the pixels per frame with nothing else moving (`shadowslide:0` … `:5`); snapping it to whole texels still left jumps, a frame locked for the whole shot has none. Draw again: `node render.cjs OUTDIR shadow`.
+**Study (led to rule 44):** shadow mapping in our print styles. `shadow-study.jpg`: size of the shadow frame, bias, edge, and lamps that throw shadows. Code: `shadow.js`; films use `lamp.js` below instead. Moving the middle of the shadow frame during a shot changes 0.10 to 0.20 % of the pixels per frame with nothing else moving (`shadowslide:0` … `:5`); snapping it to whole texels still left jumps, a frame locked for the whole shot has none. Draw again: `node render.cjs OUTDIR shadow`.
+
+**Waiting for approval:** the hand lantern and lamps that throw shadows (rule 44). No film may use them yet.
+
+- `lantern-sheet.jpg` (sides, out, looks, next to Finn) and `lamp-move.mp4` (12 fps, 5 s: swinging, breathing flame, the shadow that comes before the boy, the swing in manga).
+- Code: `../lib/anime/lamp.js`. `lantern()`, `glow()` for any other lamp, `flicker(t)`. Draw with `{ fit: 1, sunk: .1 }`; both default to what the old films used.
+- Heads threw no shadow in ep06 to ep09 (switched off in `cast.js`, so that hair would not shade the face). New films call `figure.headShadow()` once: the head shades walls and floors, never the face.
+- Draw again: `node render.cjs OUTDIR lantern`, and `lampmove:0` … `lampmove:59`.

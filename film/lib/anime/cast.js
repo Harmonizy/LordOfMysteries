@@ -103,7 +103,7 @@ export async function person(who, o = {}) {
   if (who === 'hattie') for (const S of 'LR') { const p = add(bo['upperarm01.' + S], new THREE.SphereGeometry(.62 / K, 24, 18), paint('#b07a35'), (S === 'L' ? 1 : -1) * .12 / K, -.12 / K, 0); p.scale.set(1.05, 1.0, 1.0); }
   // head on its neck
   const piv = new THREE.Group(); b.add(piv); piv.position.set(0, -.80, -.24); piv.add(H); H.position.set(0, .80, .24); G.head = piv; G.H = H; HAIR[who](H, c); G.lift = [];
-  H.traverse((q) => { q.castShadow = false; }); KIT[who]?.(G, b, H, c, D, { surf, Yv, U, K });
+  H.traverse((q) => { q.castShadow = false; }); /* headShadow(): the head throws a shadow on walls and floors, hair still none on the face. New films call it once; ep06 to ep09 were made without. */ G.headShadow = (on = true) => { H.traverse((q) => { if (q.isMesh) { q.castShadow = on; q.receiveShadow = !on; } }); return G; }; KIT[who]?.(G, b, H, c, D, { surf, Yv, U, K });
   const lips = H.lip; G.set = (p = {}) => { H.draw(p); if (lips) lips.position.y = -(p.mouth || 0) * .10; }; G.set();
   const legs = ['L', 'R'].map((S) => [bo['upperleg01.' + S], bo['lowerleg01.' + S], bo['foot.' + S]]), lean0 = D.bin === 'mira' ? .087 : .095;
   /** p: phase, a: size of the step (0 = stand), squat 0..1. */
