@@ -29,3 +29,5 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - Code: `../lib/anime/lamp.js`. `lantern()`, `glow()` for any other lamp, `flicker(t)`. Draw with `{ fit: 1, sunk: .1 }`; both default to what the old films used.
 - Heads threw no shadow in ep06 to ep09 (switched off in `cast.js`, so that hair would not shade the face). New films call `figure.headShadow()` once: the head shades walls and floors, never the face.
 - Draw again: `node render.cjs OUTDIR lantern`, and `lampmove:0` … `lampmove:59`.
+
+**Study only, nothing decided:** water. `water-study.jpg` adds one layer at a time (waves, mirror, rings and foam) to a flood and to puddles after rain; `water-study.mp4` (12 fps, 3 s) shows all layers moving. Code: `water.js`; no film may use it until the director takes it into `DIRECTOR.md`. Draw again: `node render.cjs OUTDIR water`, and `watermove:0` … `watermove:35`.
