@@ -73,4 +73,4 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Approved ("ขวดยาและโอสถผ่าน"):** medicine flask, spoon and the seven-colour potion, `hazel-remedy.jpg` (card 8 of the Hazel film). `../lib/anime/remedy.js`: `medicine()`, `potion()`, `spoon()`, `hung()`; `inHand()` and `dose()` put them in Hazel's hands. Call `settle()` after tipping a vessel: the level stays flat. Feeding Pip, the Sequence 8 potion and the potion's ingredients are not on the sheet.
 
-**Waiting for the director:** the geranium by Pip's bed, alive and dead, `hazel-plant.jpg` (card 9 of the Hazel film). `../lib/anime/potplant.js`: `geranium({ die })` is one continuous death from 0 to 1; `carryPot()` is a new pose of Hazel. By the bed use `POT`, `area: TABLE` and `spread: .12`. The label "ห้ามตาย" is made up.
+**Approved ("ต้นไม้ผ่าน"):** the geranium by Pip's bed, alive and dead, `hazel-plant.jpg` (card 9 of the Hazel film). `../lib/anime/potplant.js`: `geranium({ die })` is one continuous death from 0 to 1; `carryPot()` is a new pose of Hazel. By the bed use `POT`, `area: TABLE` and `spread: .12`. The label "ห้ามตาย" is made up.
