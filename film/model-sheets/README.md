@@ -50,3 +50,5 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 - `light-colours.jpg`: six colours, each with one meaning (`TINT` in `../lib/anime/lamp.js`), in three styles. fire, moon and door are as in ep06 to ep09; spirit, sun and dream are our own choice, not taken from the novel.
 - `glow-move.mp4` (12 fps, 5 s): a spirit passes the face, a lantern is lit, the street lights come on, fire gives way to the door.
 - Code: `spark(name)` in `lamp.js`. Draw again: `tints`, and `glowmove:0` … `glowmove:59`, or one panel with `glowmove:30,1`.
+
+**Study only, nothing decided:** small flying things (particles). `bits-study.jpg` adds one step at a time (loose random, a life, forces, placed for the picture) to embers, dust in lamp light, rain and spirit lights; `bits-study.mp4` (12 fps, 4 s) shows them moving. Code: `bits.js`; no film may use it until the director takes it into `DIRECTOR.md`. Draw again: `bits`, and `bitsmove:0` … `bitsmove:47`.
