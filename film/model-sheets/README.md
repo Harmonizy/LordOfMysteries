@@ -68,3 +68,5 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 **Elbows (rule 15ข):** `node cast2d/elbows.cjs` checks everybody's standing pose in 2D, `node cast2d/motion.cjs OUTDIR` every drawing of Hazel's moving poses, and the `clash` sheet the 3D poses. In 2D give an arm `nat: 1`, not `down: 1`, which turns the elbow in towards the body.
 
 **Approved ("หมอเพียร์ซผ่าน"):** Dr Pierce in 3D with his bag, `pierce-3d.jpg` (card 4 of the Hazel film). `person('pierce')` and `medbag()` in `../lib/anime/cast.js`; `G.carry()`, `G.carry(false)`, `G.think()`. Walking and sitting are not on the sheet.
+
+**Waiting for the director:** Hazel's shop on Vlad Street, `hazel-shop.jpg` (card 5 of the Hazel film). `../lib/anime/shop.js`: `shopFront()` stands in the terrace, `shop()` is the room behind it, `SHOP.stand` is where she serves. Eight bottle shapes, six herbs. The sign, the prices and the rules on the boards are made up. Paper and fog looks are not on the sheet.
