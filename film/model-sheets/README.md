@@ -81,4 +81,6 @@ What a new model looks like before it may be used in a film (`../DIRECTOR.md`, r
 
 **Approved ("ร้านลุงอีไลผ่าน"):** Eli's shop and twelve clocks, `eli-shop.jpg` (card 2 of Hazel's dark side). `../lib/anime/elishop.js` and `../lib/anime/clocks.js`. Every clock shows the same time; a clock whose `tick` is not called has stopped. The small round table is the one from Pip's approved room.
 
-**Waiting:** Nora, Eli's daughter, in 3D, `nora-3d.jpg` (card 3 of Hazel's dark side; the 2D sheet passed: "นอร่าผ่าน"). `person('nora')`: `carry()`, `rest()`, `open(k)`, `sit(false)`; `valise()`. She sits .02 m in front of the middle of a chair, not .15 like the others. Missing: walking (2D), hat off, manga, paper and fog looks. The watch in her hands is the next card.
+**Approved ("นอร่า 3D ผ่าน"):** Nora, Eli's daughter, in 3D, `nora-3d.jpg` (card 3 of Hazel's dark side; the 2D sheet passed: "นอร่าผ่าน"). `person('nora')`: `carry()`, `rest()`, `open(k)`, `sit(false)`; `valise()`. She sits .02 m in front of the middle of a chair, not .15 like the others. Missing: walking (2D), hat off, manga, paper and fog looks. The watch in her hands is the next card.
+
+**Waiting:** the watch of Eli's wife, `wife-watch.jpg` (card 4 of Hazel's dark side), the one of ep04 made finer. `../lib/anime/wifewatch.js`: `wifeWatch()`, `watchChain()`, `inPalm(person, watch)` after the person is posed. `tick(s)` moves the red seconds hand; leave it alone and the watch has stopped. Nora's `open(k)` was turned a little so that her palm faces her; her card shows it as it was before.
