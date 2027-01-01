@@ -1,0 +1,10 @@
+// End card, as in Noah's and Mira's films: her green medicine hangs before the red moon. The bottle is the approved one (card remedy, pose hung), only printed in this card's own ink.
+import * as C from '../../ep04-marauder/cast.js'; import { hung } from '../../lib/anime/remedy.js';
+const { THREE, engrave, M, add, ease, seg, lerp, tube, V, duration } = C;
+const cap = (h, c) => { const d = document.createElement('div'); d.className = 'cap'; d.style.cssText = 'left:0;right:0;text-align:center;color:#2a1c14;opacity:0;' + c; d.innerHTML = h; document.body.append(d); return d.style; };
+const P = cap('&nbsp;', 'left:14%;right:14%;top:57vh;height:35vh;background:#cdc0a0;filter:blur(3.2vh);'), a = cap('ราชันเร้นลับ', 'top:58vh;font:400 11.5vh/1.4 Chonburi'), b = cap('LORD OF MYSTERIES', 'top:74.5vh;font:600 3.5vh/1.4 Trirong;letter-spacing:.42em;text-indent:.42em'), c = cap('ตอนต่อไป · เฮเซล ด้านมืด', 'top:81.5vh;font:600 5vh/1.5 Trirong;color:#2f6b4f');
+await engrave({ duration, fov: 26, moon: { p: [0, 3.2, -30], r: 7.4 }, cloud: .25, keyI: 2.8, etch: 1.2, revealFrom: .12 }, async ({ scene, camera }) => {
+  const G = new THREE.Group(); scene.add(G); G.position.y = 5.3; add(G, tube([V(0, 7, 0), V(0, 0, 0)], .03, 10, 6), M(0x8a7a60)); const h = hung({ len: .17 }); h.scale.setScalar(13.5); G.add(h);
+  h.traverse((o) => { if (!o.isMesh) return; const k = o.material.color?.getHex() ?? 0xffffff, q = new THREE.Color(k), s = { h: 0, s: 0, l: 0 }; q.getHSL(s); const green = s.h > .3 && s.h < .5 && s.s > .15, T = o.material.transparent; o.material = green ? M(0x3fb878, { emissive: 0x3fb878, emissiveIntensity: .55 }) : T ? M(0xe8ece8, { transparent: true, opacity: .35 }) : M(k); });
+  return (t) => { G.rotation.z = .10 * Math.exp(-t * .12) * Math.sin(t * 1.5); G.rotation.y = .5 * Math.sin(t * .6); h.flask.settle(); P.opacity = .93 * seg(t, .5, .6); a.opacity = seg(t, .7, .5); b.opacity = seg(t, 1.2, .5); c.opacity = seg(t, 1.7, .5); camera.position.set(0, 1.0, lerp(15, 14, ease.inOutSine(t / duration))); camera.lookAt(0, 1.1, 0); };
+});
