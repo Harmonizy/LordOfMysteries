@@ -29,6 +29,7 @@ It cannot see everything: 2D drawings made inside a shot, and whether `models.js
 
 ## Where things are
 
+- `film/STORY.md`: everything that has happened in the films, where every person, place and object stands now, and the open threads. Read it before outlining a film, update it before handing one over (rule 51). Lines marked [เสนอ] are not approved: never script them.
 - `film/STATUS.md`: what is published, what comes next, how to publish. Update it when that changes.
 - `film/ep10-apothecary/`: the model for every new film. Follow rule 50 step by step and start from its `kit.js`. `film/check-body.cjs` measures arms and elbows, `film/sheet.sh` shows the motion.
 - `film/cards.json`: the register of cards. `film/model-sheets/README.md`: notes on each approved library and what is still missing.
