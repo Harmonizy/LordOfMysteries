@@ -8,11 +8,11 @@
 | นักจารกรรม | มิรา | ep04 https://youtu.be/6dz5cBTjEn8 | ep05 https://youtu.be/bODGeJvT0nc |
 | สัตว์ประหลาด | นิกซ์ | ep06 https://youtu.be/xWZ9Ea1bg1g | ep07 https://youtu.be/sjLgQgdFn5U |
 | ผู้ฝึกหัด | ฟินน์ | ep08 https://youtu.be/XGWwm3ytPVM | ep09 https://youtu.be/Pz_s2eZg_oY |
-| นักปรุงยา | เฮเซล | ep10 https://youtu.be/Uo6sYCEiMVI | ep11 เสร็จแล้ว ยังไม่เผยแพร่ |
+| นักปรุงยา | เฮเซล | ep10 https://youtu.be/Uo6sYCEiMVI | ep11 https://youtu.be/FREAuPCFIjo |
 
 ## ต่อไป
 
-- ep11 เฮเซล ด้านมืด "ขวดที่ไม่มีฉลาก" (`ep11-apothecary-dark/`): การ์ดผ่านครบ 10 ใบ ทำคลิปเสร็จแล้ว รอผู้กำกับดูและสั่งเผยแพร่ ข้อความสำหรับ YouTube อยู่ใน `youtube-th.md` ของคลิป
+- ลำดับ 9 คนต่อไป: ยังไม่ได้เลือกสาย การ์ดจบของ ep11 ถามคนดูว่าอยากดูสายไหน รอผู้กำกับเลือก
 - ลำดับงานของคลิปใหม่: ทำตาม `DIRECTOR.md` ข้อ 50 (แบบอย่างคือ ep10 ผู้กำกับ "พอใจสุดๆ")
 
 ## วิธีเผยแพร่ (vidIQ, ข้อ 32)
