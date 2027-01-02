@@ -1,0 +1,5 @@
+#!/bin/bash
+# Card 10 of ep11: draws the sheet and lays the pictures of the two pages into it. dark-card.sh SCRATCH_DIR  (writes dark-card.jpg here)
+cd "$(dirname "$0")"; D=$1; R=../../.claude/skills/cinematic-3d-video/scripts/render.mjs; mkdir -p "$D"
+WORKERS=1 node render.cjs "$D" darkcard & node $R dark-card.html --root ../.. --stills 0.1,1.9,3.0,4.4 --out "$D/dc" --size 1080p >/dev/null & node $R dark-end.html --root ../.. --stills 1.3,3.0,7.5 --out "$D/de" --size 1080p >/dev/null & wait
+ffmpeg -v error -y -i "$D/darkcard.jpg" $(for t in 000.10 001.90 003.00 004.40; do echo -i "$D/dc/frame_${t}s.png"; done) $(for t in 001.30 003.00 007.50; do echo -i "$D/de/frame_${t}s.png"; done) -filter_complex "$(for i in 1 2 3 4; do echo -n "[$i]scale=900:-1[a$i];"; done; for i in 5 6 7; do echo -n "[$i]scale=1210:-1[a$i];"; done)[0][a1]overlay=75:265[b1];[b1][a2]overlay=1005:265[b2];[b2][a3]overlay=1935:265[b3];[b3][a4]overlay=2865:265[b4];[b4][a5]overlay=75:905[b5];[b5][a6]overlay=1315:905[b6];[b6][a7]overlay=2555:905" -frames:v 1 -q:v 2 dark-card.jpg

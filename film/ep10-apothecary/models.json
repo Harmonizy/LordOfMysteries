@@ -1,0 +1,235 @@
+{
+ "shots": {
+  "s01-hook": [
+   "hazelshop@front",
+   "hazelshop@board",
+   "terrace",
+   "folk@2d",
+   "grade"
+  ],
+  "s02-rant": [
+   "hazel3d@stand",
+   "hazel3d@hold",
+   "hazelshop@inside",
+   "hazelshop@bottles",
+   "remedy@medicine",
+   "remedy@hold",
+   "folk@2d"
+  ],
+  "s03-name": [
+   "hazel3d@stand",
+   "hazelshop@inside"
+  ],
+  "s04-fired": [
+   "hazel3d@stand",
+   "hazelshop@inside"
+  ],
+  "s05-card": [
+   "tarot",
+   "moontarot@apothecary"
+  ],
+  "s06-potion": [
+   "remedy@potion lit",
+   "hazelshop@inside",
+   "light"
+  ],
+  "s07-sip": [
+   "hazel3d@sip",
+   "hazel3d@stand",
+   "remedy@sip",
+   "remedy@potion lit",
+   "hazelshop@inside"
+  ],
+  "s08-power": [
+   "hazelshop@inside",
+   "hazelshop@scales",
+   "hazelshop@mortar",
+   "hazelshop@cabinet",
+   "hazelshop@herbs",
+   "geranium@fresh"
+  ],
+  "s09-aura": [
+   "hazel3d@stand",
+   "gus@3d",
+   "sight@healthy",
+   "hazelshop@inside"
+  ],
+  "s10-rule": [
+   "hazel3d@stand",
+   "hazelshop@board",
+   "hazelshop@inside"
+  ],
+  "s11-hattie": [
+   "hattie@3d",
+   "hazelshop@back"
+  ],
+  "s12-room": [
+   "pipsroom@new",
+   "pipill@awake",
+   "pipill@pale",
+   "harrow@3d"
+  ],
+  "s13-sight": [
+   "pipsroom@damp",
+   "pipill@awake",
+   "hazel3d@stand",
+   "sight@ill",
+   "sight@onset"
+  ],
+  "s14-loop": [
+   "pipsroom@night",
+   "pipsroom@damp",
+   "pipill@asleep",
+   "pipill@awake",
+   "pipill@pale",
+   "hazel3d@stand",
+   "remedy@dose",
+   "remedy@spoon",
+   "lantern@stand"
+  ],
+  "s15-ledger": [
+   "hazelshop@ledger",
+   "hazelshop@night",
+   "lantern@stand"
+  ],
+  "s16-empty": [
+   "hazelpaper@bed",
+   "hazelpaper@medicine empty"
+  ],
+  "s17-eli": [
+   "hazelpaper@eli",
+   "hazelpaper@medicine full"
+  ],
+  "s18-listen": [
+   "hazelpaper@eli",
+   "hazelpaper@hazel seated",
+   "hazelpaper@chair",
+   "hazelpaper@medicine full"
+  ],
+  "s19-pierce": [
+   "pierce3d@carry",
+   "pierce3d@think",
+   "hazel3d@stand",
+   "pipsroom@night",
+   "pipill@asleep",
+   "lantern@stand"
+  ],
+  "s20-watch": [
+   "hazelmove@drag",
+   "geranium@carry",
+   "geranium@bedside",
+   "hazel3d@sit",
+   "pipsroom@night",
+   "pipill@asleep",
+   "lantern@stand"
+  ],
+  "s21-wrong": [
+   "hazel3d@sit",
+   "geranium@dying",
+   "pipsroom@night",
+   "pipill@asleep",
+   "lantern@stand"
+  ],
+  "s22-quiet": [
+   "pipill@awake",
+   "geranium@dying",
+   "pipsroom@night",
+   "lantern@stand"
+  ],
+  "s23-silent": [
+   "hazel3d@sit",
+   "pipsroom@night",
+   "pipsroom@door",
+   "lantern@stand"
+  ],
+  "s24-dead": [
+   "geranium@dead",
+   "pipill@awake",
+   "pipsroom@damp"
+  ],
+  "s25-twist": [
+   "sight@grave",
+   "sight@dead",
+   "sight@healthy",
+   "hazel3d@stand",
+   "geranium@dead",
+   "pipsroom@damp",
+   "pipill@asleep",
+   "grade"
+  ],
+  "s26-wall": [
+   "greenpaper@wall",
+   "pipsroom@damp"
+  ],
+  "s27-act": [
+   "remedy@medicine",
+   "hazelmove@carry",
+   "hazelmove@tear",
+   "greenpaper@wall",
+   "greenpaper@powder",
+   "pipsroom@damp",
+   "bits"
+  ],
+  "s28-arsenic": [
+   "greenpaper@wall",
+   "remedy@potion lit"
+  ],
+  "s29-harrow": [
+   "harrow@3d",
+   "hazel3d@stand",
+   "pipsroom@torn"
+  ],
+  "s30-heard": [
+   "harrow@3d",
+   "hazel3d@stand",
+   "sight@ill",
+   "sight@healthy",
+   "pipsroom@torn"
+  ],
+  "s31-well": [
+   "pip@3d",
+   "hazel3d@stand",
+   "hazelshop@inside",
+   "hazelshop@ledger"
+  ],
+  "s32-sum": [
+   "hazelpaper@medicine full",
+   "hazelpaper@medicine empty",
+   "hazelpaper@geranium fresh",
+   "hazelpaper@eli",
+   "hazelpaper@bed",
+   "hazelpaper@chair",
+   "hazelpaper@hazel seated"
+  ],
+  "s33-bottles": [
+   "remedy@potion dark",
+   "beastpotion@closed",
+   "beastpotion@veiled",
+   "beastpotion@lifting",
+   "beastpotion@open",
+   "beastpotion@mosquitoes",
+   "hazelshop@inside"
+  ],
+  "s34-card8": [
+   "tarot",
+   "moontarot@tamer"
+  ],
+  "s35-dark": [
+   "hazel3d@stand",
+   "hazelshop@night",
+   "remedy@medicine",
+   "lantern@stand"
+  ],
+  "s36-end": [
+   "tarot",
+   "remedy@hung"
+  ]
+ },
+ "built": {
+  "kit.js": [
+   "hazel3d",
+   "folk",
+   "hazelmove"
+  ]
+ }
+}
